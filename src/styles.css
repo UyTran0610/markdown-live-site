@@ -547,8 +547,17 @@ kbd {
   margin: 2.2rem 0 0; font-size: .82rem; color: var(--dim);
 }
 /* padding cho vùng chạm 24px (WCAG 2.5.8 AA-min): dòng chữ 13px chỉ cao 21px */
-.foot a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--line-2); padding: .35rem 0; }
-.foot a:hover { color: var(--text); border-color: var(--blue); }
+.foot a {
+  color: var(--dim);
+  padding: .35rem 0;
+  /* Gạch chân bằng API native thay cho border-bottom giả: underline bám theo
+     descender và từng dòng khi chữ wrap, còn border dính padding box. */
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+.foot a:hover { color: var(--text); text-decoration-color: var(--blue); }
 
 .noscript {
   position: relative; z-index: 50;

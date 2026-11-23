@@ -19,6 +19,7 @@ desktop.ini
 
 # agent config / skills (theo máy, không đưa lên repo)
 .opencode/
+.agents/
 
 # logs
 *.log
