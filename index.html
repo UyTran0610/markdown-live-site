@@ -16,8 +16,6 @@
 <link rel="preload" as="image" href="./images/dark-mode.webp">
 <link rel="preload" as="image" href="./images/light-mode.webp">
 <script>
-  // Theme không lưu lại: mỗi lần vào đều bắt đầu từ data-theme="dark" trên <html>.
-  // Script này chỉ đánh dấu có JS để .reveal ẩn trước khi IntersectionObserver chạy.
   document.documentElement.classList.add('js');
 </script>
 <link rel="stylesheet" href="./src/styles.css">
@@ -37,9 +35,9 @@
     <span>Markdown<b>Live</b></span>
   </a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#s-split">How it works</a>
+    <a href="#s-split">Tour</a>
     <a href="#s-math">Features</a>
-    <a href="#s-play">Get the app</a>
+    <a href="#s-play">Screenshots &amp; Download</a>
   </nav>
   <div class="nav-actions">
     <button id="theme" class="btn ghost icon" type="button" aria-label="Switch colour theme" title="Switch theme">
@@ -49,7 +47,16 @@
     <a class="btn ghost sm" href="./index.vi.html" lang="vi" title="Tiếng Việt" aria-label="Xem bản tiếng Việt">VI</a>
     <a class="btn primary sm" href="https://github.com/UyTran0610/markdown-live-app/releases/latest">Download</a>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
 </header>
+
+<nav class="rail" aria-label="Page sections">
+  <a href="#s-hero"  data-label="Intro" class="active"></a>
+  <a href="#s-split" data-label="App Tour"></a>
+  <a href="#s-math"  data-label="Features"></a>
+  <a href="#s-perf"  data-label="Speed"></a>
+  <a href="#s-play"  data-label="Gallery &amp; Download"></a>
+</nav>
 
 <main>
 
@@ -58,18 +65,16 @@
     <p class="eyebrow reveal">Free &amp; open source · offline</p>
     <h1 class="reveal">Type on the left.<br>See the page<br class="br-sm"> on the right.</h1>
     <p class="lede reveal">
-      Markdown Live is a free Windows editor for Markdown, a simple way to format text with
-      symbols like <code>#</code> and <code>**</code>, with a live preview as you type.
-    </p>
-    <p class="lede reveal">
-      Use it for reports, theses, documentation, READMEs, notes and blog posts, with equations,
-      diagrams, tables and highlighted code built in. When you are done, export to Word, PDF,
-      HTML or Markdown. It works completely offline.
+      Markdown Live is a free Windows editor for Markdown — format text with simple symbols
+      like <code>#</code> and <code>**</code> and watch the finished page update as you type.
     </p>
     <div class="cta reveal">
       <a class="btn primary" href="https://github.com/UyTran0610/markdown-live-app/releases/latest">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Download for Windows
+      </a>
+      <a class="btn ghost" href="#s-play">
+        See screenshots
       </a>
       <a class="btn ghost" href="https://github.com/UyTran0610/markdown-live-app" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-github"/></svg>
@@ -77,28 +82,60 @@
       </a>
     </div>
     <p class="trust reveal">Windows 10/11 64-bit · nothing to install · MIT licence</p>
+
+    <!-- 3D scroll stage with interactive Dark / Light comparison slider -->
+    <div class="stage-wrap reveal">
+      <div class="stage" data-tilt-stage>
+        <div class="stage-inner">
+          <div class="stage-bar">
+            <span class="stage-hint"><i class="pulse-dot" aria-hidden="true"></i> Drag slider to compare Dark &amp; Light themes</span>
+            <div class="stage-tools">
+              <button type="button" class="pill" data-compare-set="100">Dark</button>
+              <button type="button" class="pill is-active" data-compare-set="50">50 / 50</button>
+              <button type="button" class="pill" data-compare-set="0">Light</button>
+              <button type="button" class="pill" data-lb-index="0"
+                data-lb-src="./images/dark-mode.webp"
+                data-lb-src-light="./images/light-mode.webp"
+                data-lb-alt="Markdown Live desktop app workspace"
+                data-lb-caption="Full workspace — file tabs, toolbar, syntax-highlighted Markdown editor, and instant live preview.">Expand ↗</button>
+            </div>
+          </div>
+          <div class="compare" data-compare>
+            <img src="./images/light-mode.webp" width="1591" height="905" alt="Markdown Live desktop app in Light mode.">
+            <div class="cmp-top">
+              <img src="./images/dark-mode.webp" width="1592" height="902" alt="Markdown Live desktop app in Dark mode.">
+            </div>
+            <span class="cmp-badge left" aria-hidden="true">Dark</span>
+            <span class="cmp-badge right" aria-hidden="true">Light</span>
+            <div class="cmp-line" aria-hidden="true"><span class="cmp-handle">↔</span></div>
+            <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare Dark mode and Light mode screenshots">
+          </div>
+        </div>
+      </div>
+    </div>
+
     <dl class="stats reveal">
-      <div><dt>Size</dt><dd>~13<span>MB</span></dd></div>
-      <div><dt>Idle memory</dt><dd>~5<span>MB</span></dd></div>
-      <div><dt>Launch</dt><dd>&lt;0.1<span>s</span></dd></div>
-      <div><dt>Sent</dt><dd>0<span>bytes</span></dd></div>
+      <div><dt>Size</dt><dd data-count="13" data-prefix="~" data-decimals="0">~13<span>MB</span></dd></div>
+      <div><dt>Idle memory</dt><dd data-count="5" data-prefix="~" data-decimals="0">~5<span>MB</span></dd></div>
+      <div><dt>Launch</dt><dd data-count="0.1" data-prefix="&lt;" data-decimals="1">&lt;0.1<span>s</span></dd></div>
+      <div><dt>Sent</dt><dd data-count="0" data-prefix="" data-decimals="0">0<span>bytes</span></dd></div>
     </dl>
   </section>
 
-  <!-- ─────────────────────── 2 · SPLIT / THE SEAM ─────────────────── -->
+  <!-- ─────────────────────── 2 · SPLIT / APP TOUR ─────────────────── -->
   <section id="s-split" class="sec split" data-align="corner">
     <div class="panel reveal">
-      <p class="eyebrow">01 — Two-pane editing</p>
+      <p class="eyebrow">01 — Interactive app tour</p>
       <h2>Your text, and the page it becomes.</h2>
       <p>
-        You type on the left and the finished page appears on the right, updated as you type.
-        Drag the divider to give either side more room push it all the way to an edge and
-        the app goes full width on that side.
+        Type on the left and the finished page appears on the right instantly. Drag the centre
+        divider to give either side more room — or tap the tabs to zoom straight into the real
+        app workspace.
       </p>
       <ul class="ticks">
+        <li>Multiple file tabs, quick Open, Recent, Save, Save As &amp; Export menu</li>
         <li>Three views: editor only, side by side, or preview only</li>
-        <li>Scrolling can stay in step between the two panes</li>
-        <li>Both panes remember where you were</li>
+        <li>Synced scrolling and live character count in the status bar</li>
       </ul>
       <h3 class="sub">What it is for</h3>
       <div class="cards">
@@ -117,52 +154,64 @@
       </div>
     </div>
 
-    <!-- sơ đồ trang trí, không chữ -> không cần dịch, aria-hidden -->
-    <figure class="panes reveal" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div class="tools"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="pane src">
-        <i class="ln h" style="--w:42%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <i class="ln" style="--w:94%"></i>
-        <i class="ln key" style="--w:66%"></i>
-        <i class="ln" style="--w:90%"></i>
-        <i class="ln" style="--w:56%"></i>
-        <i class="ln" style="--w:84%"></i>
-        <i class="ln" style="--w:96%"></i>
-        <i class="ln" style="--w:62%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <i class="ln" style="--w:44%"></i>
-        <i class="ln" style="--w:78%"></i>
-        <i class="ln" style="--w:92%"></i>
-        <i class="ln" style="--w:54%"></i>
+    <!-- Real screenshot zoom explorer -->
+    <figure class="tour reveal" data-tour>
+      <div class="tour-tabs" role="tablist" aria-label="Zoom into app features">
+        <button type="button" role="tab" aria-selected="true" class="active" data-tour-tab="full"
+          data-caption="Full split view — drag the seam between editor and preview anytime.">Full App</button>
+        <button type="button" role="tab" aria-selected="false" data-tour-tab="toolbar"
+          data-caption="File tabs (TestMarkdown.MD, Untitled 1), menu bar, and one-click formatting toolbar — no syntax to memorize.">Toolbar &amp; Tabs</button>
+        <button type="button" role="tab" aria-selected="false" data-tour-tab="editor"
+          data-caption="Live syntax colours: headings, bold/italic, inline code, amber escape characters, and Ln/Col status bar.">Source Editor</button>
+        <button type="button" role="tab" aria-selected="false" data-tour-tab="preview"
+          data-caption="Clean rendered page with H1–H6, lists, code pills, escape text, and live 7315 chars counter.">Live Preview</button>
       </div>
-      <span class="split"></span>
-      <div class="pane">
-        <i class="ln h" style="--w:46%"></i>
-        <i class="ln" style="--w:96%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <i class="ln" style="--w:92%"></i>
-        <div class="note"><i class="ln" style="--w:72%"></i><i class="ln" style="--w:40%"></i></div>
-        <div class="tbl"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <i class="ln" style="--w:94%"></i>
-        <i class="ln" style="--w:70%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <div class="fig"><i></i><i></i><b></b></div>
+      <div class="tour-viewport">
+        <img class="tour-img shot-dark" src="./images/dark-mode.webp" width="1592" height="902" decoding="async"
+             alt="Zoomable dark mode screenshot of Markdown Live.">
+        <img class="tour-img shot-light" src="./images/light-mode.webp" width="1591" height="905" decoding="async"
+             alt="Zoomable light mode screenshot of Markdown Live.">
+        <span class="tour-hotspot" aria-hidden="true"></span>
+      </div>
+      <div class="tour-foot">
+        <figcaption class="tour-caption">Full split view — drag the seam between editor and preview anytime.</figcaption>
+        <button type="button" class="pill" data-lb-index="1"
+          data-lb-src="./images/dark-mode.webp"
+          data-lb-src-light="./images/light-mode.webp"
+          data-lb-alt="Markdown Live split view"
+          data-lb-caption="Markdown Live automatically adapts between dark and light themes — click the image to zoom in.">Zoom ↗</button>
       </div>
     </figure>
   </section>
 
-  <!-- ──────────────────── 3 · MATH & DIAGRAMS ────────────────────── -->
+  <!-- ──────────────────── 3 · MATH, PLAYGROUND & FEATURES ─────────── -->
   <section id="s-math" class="sec math" data-align="left">
     <div class="panel reveal">
-      <p class="eyebrow">02 — Features</p>
+      <p class="eyebrow">02 — Try it &amp; features</p>
       <h2>Everything lands in one document.</h2>
       <p>
-        Equations, diagrams and callout boxes are written straight into your text, so they show
-        up in the preview and travel with you into every export nothing to rebuild, nothing
-        to paste as a picture.
+        Equations, diagrams and callout boxes live right inside your text. Click a quick button
+        below — or edit the left box yourself — to feel how simple Markdown is.
       </p>
+
+      <!-- Mini interactive Markdown playground -->
+      <div class="pg" data-playground>
+        <div class="pg-bar">
+          <div class="pg-chips" role="group" aria-label="Sample Markdown snippets">
+            <button type="button" class="active" data-pg-preset="heading">Heading</button>
+            <button type="button" data-pg-preset="format">Bold &amp; Code</button>
+            <button type="button" data-pg-preset="alert">Alert Box</button>
+            <button type="button" data-pg-preset="math">Math</button>
+          </div>
+          <span class="pg-count" aria-live="polite">0 chars</span>
+        </div>
+        <div class="pg-body">
+          <label class="sr-only" for="pg-en">Try typing Markdown</label>
+          <textarea id="pg-en" class="pg-input" spellcheck="false"></textarea>
+          <div class="pg-output" aria-live="polite"></div>
+        </div>
+      </div>
+
       <h3 class="sub">What you can write</h3>
       <div class="cards">
         <article class="card">
@@ -185,11 +234,12 @@
           <p>Fenced code blocks are coloured automatically, with the language detected for you.</p>
         </article>
       </div>
+
       <h3 class="sub">Writing tools</h3>
       <div class="cards">
         <article class="card">
           <h3>Formatting toolbar</h3>
-          <p>Undo and redo, headings, lists, bold, italic, links, code, quotes and more. Select text and click, no syntax to remember.</p>
+          <p>Undo/redo, headings, lists, bold, italic, strikethrough, links, tables, code, math and diagrams. Select text and click.</p>
         </article>
         <article class="card">
           <h3>Tables &amp; links</h3>
@@ -201,9 +251,10 @@
         </article>
         <article class="card">
           <h3>Live syntax colours</h3>
-          <p>The editor itself highlights your Markdown as you type, and shows a live character count.</p>
+          <p>The editor highlights your Markdown and escape characters as you type, with a live character count.</p>
         </article>
       </div>
+
       <h3 class="sub">Export</h3>
       <div class="cards">
         <article class="card">
@@ -212,7 +263,7 @@
         </article>
         <article class="card">
           <h3>PDF</h3>
-          <p>Real vector text: selectable, searchable, copyable not a picture of your page.</p>
+          <p>Real vector text: selectable, searchable, copyable — not a picture of your page.</p>
         </article>
         <article class="card">
           <h3>HTML</h3>
@@ -223,11 +274,6 @@
           <p>Your text back out unchanged, for Git, a blog or a static site.</p>
         </article>
       </div>
-      <ul class="ticks">
-        <li>Open your own .md, .markdown or .txt files with <b>Import</b>, or copy the raw Markdown with one click</li>
-        <li>Light and dark themes, following your system by default</li>
-        <li>Your text and last view mode are saved on this machine, restored next launch</li>
-      </ul>
     </div>
   </section>
 
@@ -238,9 +284,8 @@
       <h2>It opens before you notice, and it never phones home.</h2>
       <p>
         Starting up takes under a tenth of a second, idle it sits at about 5 MB of memory, and
-        it sends nothing over the network no account, no analytics, no upload. One reason it
-        can afford that: Tauri v2 draws through the WebView that already ships with Windows
-        instead of bundling a second browser.
+        it sends nothing over the network — no account, no analytics, no upload. Tauri v2 draws
+        through the WebView that already ships with Windows instead of bundling a second browser.
       </p>
       <div class="meter">
         <div class="meter-row">
@@ -253,7 +298,7 @@
           <span class="meter-bar"><i style="--v:100%"></i></span>
           <span class="meter-val">~150 MB</span>
         </div>
-        <p class="meter-note">Download size. Markdown Live is one portable file; a typical Electron app ships a whole extra copy of Chromium. These are our own numbers on one machine, so check the file sizes yourself before taking anyone's word for it.</p>
+        <p class="meter-note">Download size. Markdown Live is one portable file; a typical Electron app ships a whole extra copy of Chromium.</p>
       </div>
       <ul class="ticks tight">
         <li>MIT licence: free, open source, and you can read every line of it</li>
@@ -262,7 +307,6 @@
       </ul>
     </div>
 
-    <!-- hai cửa sổ app: Markdown Live mở xong nằm trên, app Electron còn đang tải nằm dưới -->
     <figure class="duo reveal" role="img"
             aria-label="Two app windows: Markdown Live, built on Tauri, is fully loaded in front, while a typical Electron app behind it is still loading.">
       <div class="win big" aria-hidden="true">
@@ -278,18 +322,79 @@
     </figure>
   </section>
 
-  <!-- ─────────────────── 5 · PLAYGROUND / OUTPUT ──────────────────── -->
+  <!-- ─────────────────── 5 · GALLERY & DOWNLOAD ──────────────────── -->
   <section id="s-play" class="sec play" data-align="center">
     <div class="play-head reveal">
-      <p class="eyebrow">04 — Get the app</p>
-      <h2>The whole app, in both themes.</h2>
+      <p class="eyebrow">04 — Screenshots &amp; download</p>
+      <h2>See the app up close.</h2>
+      <p class="play-sub">Click any screenshot to open fullscreen and zoom into the details.</p>
     </div>
-    <figure class="shot reveal">
-      <img class="shot-dark" src="./images/dark-mode.webp" width="1592" height="902" decoding="async"
-           alt="The Markdown Live desktop app: Markdown source on the left, live preview on the right, with a toolbar for split, scroll sync, reset, copy, import and export.">
-      <img class="shot-light" src="./images/light-mode.webp" width="1591" height="905" decoding="async"
-           alt="The Markdown Live desktop app: Markdown source on the left, live preview on the right, with a toolbar for split, scroll sync, reset, copy, import and export.">
-    </figure>
+
+    <!--
+      Muốn thêm ảnh mới (VD: math.webp, mermaid.webp, export.webp):
+      thả file vào ./images/ rồi copy 1 thẻ <button class="g-card"> bên dưới và tăng data-lb-index.
+    -->
+    <div class="gallery reveal">
+      <button type="button" class="g-card" data-lb-index="2"
+        data-lb-src="./images/dark-mode.webp"
+        data-lb-alt="Markdown Live Dark mode full workspace"
+        data-lb-caption="Dark mode — comfortable low-glare workspace for late-night writing.">
+        <span class="g-frame">
+          <img class="crop-none" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Dark Mode — Full Workspace</b>
+          <span>Split editor &amp; live preview, syntax colours, tabs</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="3"
+        data-lb-src="./images/light-mode.webp"
+        data-lb-alt="Markdown Live Light mode full workspace"
+        data-lb-caption="Light mode — crisp paper-like contrast for bright rooms and daytime editing.">
+        <span class="g-frame">
+          <img class="crop-none" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Light Mode — Full Workspace</b>
+          <span>Crisp daytime layout with matching theme controls</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="4"
+        data-lb-src="./images/dark-mode.webp"
+        data-lb-src-light="./images/light-mode.webp"
+        data-lb-alt="Close-up of file tabs, menu bar and formatting toolbar"
+        data-lb-caption="Top controls — open multiple files in tabs, Save/Export fast, and click toolbar buttons instead of remembering Markdown.">
+        <span class="g-frame">
+          <img class="crop-toolbar shot-dark" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <img class="crop-toolbar shot-light" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Close-up: Tabs &amp; Toolbar</b>
+          <span>Open, Recent, Save As, Export &amp; one-click formatting</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="5"
+        data-lb-src="./images/light-mode.webp"
+        data-lb-src-light="./images/dark-mode.webp"
+        data-lb-alt="Close-up of rendered preview page and character count"
+        data-lb-caption="Rendered preview — clean headings, lists, inline code pills, escape characters, and live character counter.">
+        <span class="g-frame">
+          <img class="crop-preview shot-dark" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
+          <img class="crop-preview shot-light" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Close-up: Rendered Preview</b>
+          <span>Clean page typography, code badges &amp; 7315 chars counter</span>
+        </span>
+      </button>
+    </div>
 
     <div class="qa reveal">
       <div>
@@ -297,7 +402,7 @@
         <ol class="steps">
           <li><b>Get the file.</b> On the <a href="https://github.com/UyTran0610/markdown-live-app/releases/latest">Releases page</a>, take the one ending in <b>portable.exe</b> (about 13 MB).</li>
           <li><b>Run it.</b> Double-click and go. There is nothing to install: leave the file in any folder and it works. Needs Windows 10 or 11, 64-bit.</li>
-          <li><b>If Windows warns you</b> on the first launch, click <b>More info</b> then <b>Run anyway</b>. That is the standard warning for software without a paid signing certificate, it does not mean the file contains malware.</li>
+          <li><b>If Windows warns you</b> on the first launch, click <b>More info</b> then <b>Run anyway</b>. That is the standard warning for software without a paid signing certificate.</li>
         </ol>
       </div>
 
@@ -306,7 +411,7 @@
         <div class="faq">
           <details>
             <summary>Do I have to know Markdown?</summary>
-            <p>No. The toolbar above the editor has buttons for headings, bold, lists, tables, links, code, quotes, maths and diagrams, press a button and it writes the syntax for you. If you do know Markdown, just type it: the preview keeps up with you.</p>
+            <p>No. The toolbar above the editor has buttons for headings, bold, lists, tables, links, code, quotes, maths and diagrams — press a button and it writes the syntax for you.</p>
           </details>
           <details>
             <summary>Is it really free?</summary>
@@ -314,27 +419,27 @@
           </details>
           <details>
             <summary>Do I need an internet connection?</summary>
-            <p>No. After the first download Markdown Live runs completely offline on a plane, or with the cable unplugged.</p>
+            <p>No. After the first download Markdown Live runs completely offline — on a plane or with the cable unplugged.</p>
           </details>
           <details>
             <summary>Which file should I download?</summary>
-            <p>On the Releases page, pick the .exe whose name contains <b>portable</b>. It is about 13 MB and runs on Windows 10 and 11, 64-bit. If a .msi installer shows up next to it, either one works, but the portable file is the one to grab.</p>
+            <p>On the Releases page, pick the .exe whose name contains <b>portable</b>. It is about 13 MB and runs on Windows 10 and 11, 64-bit.</p>
           </details>
           <details>
             <summary>Windows says “Windows protected your PC”</summary>
-            <p>Expected. The project is open source and not digitally signed, so Windows shows an “Unknown publisher” warning. Click <b>More info</b> and then <b>Run anyway</b>.</p>
+            <p>Expected for unsigned open-source apps. Click <b>More info</b> and then <b>Run anyway</b>.</p>
           </details>
           <details>
             <summary>Double-clicking the app does nothing</summary>
-            <p>If double-clicking does nothing, right-click the file → <b>Properties</b> → tick <b>Unblock</b> → <b>Apply</b> → <b>OK</b>.</p>
+            <p>Right-click the file → <b>Properties</b> → tick <b>Unblock</b> → <b>Apply</b> → <b>OK</b>.</p>
           </details>
           <details>
             <summary>Can I open the Markdown files I already have?</summary>
-            <p>Yes. Press <b>Import</b> in the top bar and choose a .md, .markdown or .txt file. Exporting back to .md gives you your text exactly as it was.</p>
+            <p>Yes. Open any .md, .markdown or .txt file directly in the app. Exporting back to .md keeps your text unchanged.</p>
           </details>
           <details>
             <summary>Is my writing saved?</summary>
-            <p>The editor saves your text and your last view mode on this machine and restores them the next time you launch. Export to a file as well if you want a copy of your own.</p>
+            <p>Yes — the editor saves your text and last view mode locally and restores them next launch. Export or Save As whenever you want a standalone copy.</p>
           </details>
           <details>
             <summary>Does it run on macOS or Linux?</summary>
@@ -360,6 +465,23 @@
   </section>
 
 </main>
+
+<!-- Fullscreen screenshot Lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <div class="lb-top">
+    <span class="lb-count">1 / 6</span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn lb-zoom">Zoom</button>
+      <button type="button" class="lb-btn lb-close" aria-label="Close">Close ✕</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">‹</button>
+    <img class="lb-img" src="./images/dark-mode.webp" alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Next screenshot">›</button>
+  </div>
+  <p class="lb-caption"></p>
+</div>
 
 <noscript>
   <div class="noscript">

@@ -16,8 +16,6 @@
 <link rel="preload" as="image" href="./images/dark-mode.webp">
 <link rel="preload" as="image" href="./images/light-mode.webp">
 <script>
-  // Theme không lưu lại: mỗi lần vào đều bắt đầu từ data-theme="dark" trên <html>.
-  // Script này chỉ đánh dấu có JS để .reveal ẩn trước khi IntersectionObserver chạy.
   document.documentElement.classList.add('js');
 </script>
 <link rel="stylesheet" href="./src/styles.css">
@@ -37,9 +35,9 @@
     <span>Markdown<b>Live</b></span>
   </a>
   <nav class="nav-links" aria-label="Các phần của trang">
-    <a href="#s-split">Cách dùng</a>
+    <a href="#s-split">Xem tour</a>
     <a href="#s-math">Tính năng</a>
-    <a href="#s-play">Tải phần mềm</a>
+    <a href="#s-play">Ảnh &amp; Tải về</a>
   </nav>
   <div class="nav-actions">
     <button id="theme" class="btn ghost icon" type="button" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện">
@@ -49,7 +47,16 @@
     <a class="btn ghost sm" href="./" lang="en" title="English" aria-label="Xem bản tiếng Anh">EN</a>
     <a class="btn primary sm" href="https://github.com/UyTran0610/markdown-live-app/releases/latest">Tải về</a>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><i></i></div>
 </header>
+
+<nav class="rail" aria-label="Điều hướng nhanh">
+  <a href="#s-hero"  data-label="Mở đầu" class="active"></a>
+  <a href="#s-split" data-label="Khám phá app"></a>
+  <a href="#s-math"  data-label="Dùng thử &amp; Tính năng"></a>
+  <a href="#s-perf"  data-label="Tốc độ"></a>
+  <a href="#s-play"  data-label="Ảnh &amp; Tải về"></a>
+</nav>
 
 <main>
 
@@ -58,18 +65,17 @@
     <p class="eyebrow reveal">Miễn phí &amp; mã nguồn mở · offline</p>
     <h1 class="reveal">Gõ bên trái.<br>Xem kết quả<br class="br-sm"> bên phải.</h1>
     <p class="lede reveal">
-      Markdown Live là phần mềm soạn thảo Markdown miễn phí cho Windows: định dạng văn bản bằng
-      vài ký hiệu đơn giản như <code>#</code> hay <code>**</code>, xem trước ngay khi gõ.
-    </p>
-    <p class="lede reveal">
-      Phù hợp để viết báo cáo, luận văn, tài liệu kỹ thuật, README, ghi chú và bài blog, với công
-      thức toán, sơ đồ, bảng biểu và code tô màu cú pháp có sẵn. Viết xong thì xuất sang Word,
-      PDF, HTML hoặc Markdown. Chạy hoàn toàn offline.
+      Markdown Live là phần mềm soạn thảo Markdown miễn phí cho Windows — định dạng bằng vài
+      ký hiệu đơn giản như <code>#</code> hay <code>**</code> và thấy ngay trang hoàn chỉnh
+      khi gõ.
     </p>
     <div class="cta reveal">
       <a class="btn primary" href="https://github.com/UyTran0610/markdown-live-app/releases/latest">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Tải cho Windows
+      </a>
+      <a class="btn ghost" href="#s-play">
+        Xem thêm ảnh
       </a>
       <a class="btn ghost" href="https://github.com/UyTran0610/markdown-live-app" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="#i-github"/></svg>
@@ -77,28 +83,59 @@
       </a>
     </div>
     <p class="trust reveal">Windows 10/11 64-bit · không cần cài đặt · giấy phép MIT</p>
+
+    <!-- Sân khấu 3D + thanh kéo so sánh Sáng / Tối trực tiếp -->
+    <div class="stage-wrap reveal">
+      <div class="stage" data-tilt-stage>
+        <div class="stage-inner">
+          <div class="stage-bar">
+            <span class="stage-hint"><i class="pulse-dot" aria-hidden="true"></i> Kéo thanh giữa để so sánh giao diện Tối &amp; Sáng</span>
+            <div class="stage-tools">
+              <button type="button" class="pill" data-compare-set="100">Tối</button>
+              <button type="button" class="pill is-active" data-compare-set="50">50 / 50</button>
+              <button type="button" class="pill" data-compare-set="0">Sáng</button>
+              <button type="button" class="pill" data-lb-index="0"
+                data-lb-src="./images/dark-mode.webp"
+                data-lb-src-light="./images/light-mode.webp"
+                data-lb-alt="Toàn cảnh phần mềm Markdown Live"
+                data-lb-caption="Toàn cảnh không gian làm việc — nhiều tab, thanh công cụ, khung gõ tô màu cú pháp và xem trước tức thì.">Phóng to ↗</button>
+            </div>
+          </div>
+          <div class="compare" data-compare>
+            <img src="./images/light-mode.webp" width="1591" height="905" alt="Phần mềm Markdown Live ở chế độ sáng.">
+            <div class="cmp-top">
+              <img src="./images/dark-mode.webp" width="1592" height="902" alt="Phần mềm Markdown Live ở chế độ tối.">
+            </div>
+            <span class="cmp-badge left" aria-hidden="true">Tối</span>
+            <span class="cmp-badge right" aria-hidden="true">Sáng</span>
+            <div class="cmp-line" aria-hidden="true"><span class="cmp-handle">↔</span></div>
+            <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh giao diện tối và sáng">
+          </div>
+        </div>
+      </div>
+    </div>
+
     <dl class="stats reveal">
-      <div><dt>Dung lượng</dt><dd>~13<span>MB</span></dd></div>
-      <div><dt>Mức RAM</dt><dd>~5<span>MB</span></dd></div>
-      <div><dt>Khởi động</dt><dd>&lt;0,1<span>s</span></dd></div>
-      <div><dt>Gửi đi</dt><dd>0<span>byte</span></dd></div>
+      <div><dt>Dung lượng</dt><dd data-count="13" data-prefix="~" data-decimals="0">~13<span>MB</span></dd></div>
+      <div><dt>Mức RAM</dt><dd data-count="5" data-prefix="~" data-decimals="0">~5<span>MB</span></dd></div>
+      <div><dt>Khởi động</dt><dd data-count="0.1" data-prefix="&lt;" data-decimals="1">&lt;0,1<span>s</span></dd></div>
+      <div><dt>Gửi đi</dt><dd data-count="0" data-prefix="" data-decimals="0">0<span>byte</span></dd></div>
     </dl>
   </section>
 
-  <!-- ─────────────────────── 2 · SPLIT / THE SEAM ─────────────────── -->
+  <!-- ─────────────────────── 2 · SPLIT / APP TOUR ─────────────────── -->
   <section id="s-split" class="sec split" data-align="corner">
     <div class="panel reveal">
-      <p class="eyebrow">01 — Soạn thảo hai khung</p>
+      <p class="eyebrow">01 — Khám phá từng góc app</p>
       <h2>Gõ văn bản, thấy ngay trang hoàn chỉnh.</h2>
       <p>
         Bạn gõ ở khung bên trái, trang hoàn chỉnh hiện ngay ở khung bên phải và cập nhật theo
-        từng phím gõ. Kéo thanh chia ở giữa để tự chia lại không gian cho mỗi khung; kéo sát hẳn
-        về một mép thì phía đó sẽ chiếm trọn cửa sổ.
+        từng phím gõ. Bấm các nút trên ảnh để soi cận cảnh từng khu vực thực tế của phần mềm.
       </p>
       <ul class="ticks">
+        <li>Mở nhiều file bằng tab, menu Open, Recent, Save, Save As &amp; Export gọn gàng</li>
         <li>Ba chế độ xem: chỉ soạn thảo, chia đôi màn hình, hoặc chỉ xem trước</li>
-        <li>Có thể bật cuộn đồng bộ để hai khung cuộn cùng nhau</li>
-        <li>Mỗi khung đều nhớ vị trí bạn đang đọc dở</li>
+        <li>Cuộn đồng bộ hai khung và bộ đếm ký tự trực tiếp ở thanh dưới</li>
       </ul>
       <h3 class="sub">Dùng vào việc gì</h3>
       <div class="cards">
@@ -117,52 +154,64 @@
       </div>
     </div>
 
-    <!-- sơ đồ trang trí, không chữ -> không cần dịch, aria-hidden -->
-    <figure class="panes reveal" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i></div>
-      <div class="tools"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="pane src">
-        <i class="ln h" style="--w:42%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <i class="ln" style="--w:94%"></i>
-        <i class="ln key" style="--w:66%"></i>
-        <i class="ln" style="--w:90%"></i>
-        <i class="ln" style="--w:56%"></i>
-        <i class="ln" style="--w:84%"></i>
-        <i class="ln" style="--w:96%"></i>
-        <i class="ln" style="--w:62%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <i class="ln" style="--w:44%"></i>
-        <i class="ln" style="--w:78%"></i>
-        <i class="ln" style="--w:92%"></i>
-        <i class="ln" style="--w:54%"></i>
+    <!-- Tour phóng to trực tiếp trên ảnh chụp thật -->
+    <figure class="tour reveal" data-tour>
+      <div class="tour-tabs" role="tablist" aria-label="Phóng to các khu vực trong app">
+        <button type="button" role="tab" aria-selected="true" class="active" data-tour-tab="full"
+          data-caption="Toàn cảnh hai khung — kéo thanh chia ở giữa bất cứ lúc nào để nới rộng khung bạn cần.">Toàn cảnh</button>
+        <button type="button" role="tab" aria-selected="false" data-tour-tab="toolbar"
+          data-caption="Tab file (TestMarkdown.MD, Untitled 1), menu lưu/xuất file và thanh công cụ định dạng bấm là dùng — không cần thuộc cú pháp.">Thanh công cụ</button>
+        <button type="button" role="tab" aria-selected="false" data-tour-tab="editor"
+          data-caption="Tự tô màu cú pháp ngay khi gõ: tiêu đề, chữ đậm/nghiêng, code, ký tự thoát màu cam/đỏ và dòng/cột ở đáy màn hình.">Khung soạn thảo</button>
+        <button type="button" role="tab" aria-selected="false" data-tour-tab="preview"
+          data-caption="Trang xem trước rõ nét: H1–H6, danh sách, ô code gọn đẹp, ký tự đã xử lý và bộ đếm 7315 chars.">Xem trước</button>
       </div>
-      <span class="split"></span>
-      <div class="pane">
-        <i class="ln h" style="--w:46%"></i>
-        <i class="ln" style="--w:96%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <i class="ln" style="--w:92%"></i>
-        <div class="note"><i class="ln" style="--w:72%"></i><i class="ln" style="--w:40%"></i></div>
-        <div class="tbl"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <i class="ln" style="--w:94%"></i>
-        <i class="ln" style="--w:70%"></i>
-        <i class="ln" style="--w:88%"></i>
-        <div class="fig"><i></i><i></i><b></b></div>
+      <div class="tour-viewport">
+        <img class="tour-img shot-dark" src="./images/dark-mode.webp" width="1592" height="902" decoding="async"
+             alt="Ảnh chụp cận cảnh phần mềm Markdown Live chế độ tối.">
+        <img class="tour-img shot-light" src="./images/light-mode.webp" width="1591" height="905" decoding="async"
+             alt="Ảnh chụp cận cảnh phần mềm Markdown Live chế độ sáng.">
+        <span class="tour-hotspot" aria-hidden="true"></span>
+      </div>
+      <div class="tour-foot">
+        <figcaption class="tour-caption">Toàn cảnh hai khung — kéo thanh chia ở giữa bất cứ lúc nào để nới rộng khung bạn cần.</figcaption>
+        <button type="button" class="pill" data-lb-index="1"
+          data-lb-src="./images/dark-mode.webp"
+          data-lb-src-light="./images/light-mode.webp"
+          data-lb-alt="Toàn cảnh phần mềm Markdown Live"
+          data-lb-caption="Markdown Live tự đồng bộ giao diện sáng/tối — bấm vào ảnh trong hộp xem để zoom cận cảnh.">Zoom ↗</button>
       </div>
     </figure>
   </section>
 
-  <!-- ──────────────────── 3 · MATH & DIAGRAMS ────────────────────── -->
+  <!-- ──────────────────── 3 · MATH, PLAYGROUND & FEATURES ─────────── -->
   <section id="s-math" class="sec math" data-align="left">
     <div class="panel reveal">
-      <p class="eyebrow">02 — Tính năng</p>
+      <p class="eyebrow">02 — Dùng thử &amp; tính năng</p>
       <h2>Mọi thứ gói gọn trong một tài liệu.</h2>
       <p>
-        Công thức, sơ đồ và khung lưu ý được viết thẳng trong văn bản, nên vừa hiện ngay ở phần
-        xem trước, vừa đi theo bạn sang mọi định dạng xuất ra. Không phải dán ảnh chụp, cũng
-        không phải dựng lại từ đầu.
+        Công thức, sơ đồ và khung lưu ý nằm thẳng trong văn bản. Bấm thử các nút mẫu bên dưới —
+        hoặc tự gõ vào khung bên trái — để xem Markdown dễ dùng đến mức nào.
       </p>
+
+      <!-- Khung gõ thử Markdown trực tiếp cho người dùng phổ thông -->
+      <div class="pg" data-playground>
+        <div class="pg-bar">
+          <div class="pg-chips" role="group" aria-label="Mẫu thử nhanh">
+            <button type="button" class="active" data-pg-preset="heading">Tiêu đề</button>
+            <button type="button" data-pg-preset="format">Đậm &amp; Code</button>
+            <button type="button" data-pg-preset="alert">Hộp lưu ý</button>
+            <button type="button" data-pg-preset="math">Công thức</button>
+          </div>
+          <span class="pg-count" aria-live="polite">0 ký tự</span>
+        </div>
+        <div class="pg-body">
+          <label class="sr-only" for="pg-vi">Gõ thử Markdown tại đây</label>
+          <textarea id="pg-vi" class="pg-input" spellcheck="false"></textarea>
+          <div class="pg-output" aria-live="polite"></div>
+        </div>
+      </div>
+
       <h3 class="sub">Những gì bạn viết được</h3>
       <div class="cards">
         <article class="card">
@@ -185,15 +234,16 @@
           <p>Khối code được tô màu tự động, tự nhận diện ngôn ngữ lập trình.</p>
         </article>
       </div>
+
       <h3 class="sub">Công cụ soạn thảo</h3>
       <div class="cards">
         <article class="card">
           <h3>Thanh định dạng</h3>
-          <p>Hoàn tác/làm lại, tiêu đề, danh sách, in đậm, in nghiêng, liên kết, code, trích dẫn và hơn thế nữa. Bôi đen rồi bấm nút, không cần nhớ cú pháp.</p>
+          <p>Hoàn tác/làm lại, tiêu đề, danh sách, đậm, nghiêng, gạch ngang, liên kết, bảng, code, công thức và sơ đồ.</p>
         </article>
         <article class="card">
           <h3>Bảng &amp; liên kết</h3>
-          <p>Rê chuột trên lưới 5×5 để tạo bảng, hoặc chọn kích thước tùy ý. Hộp thoại riêng cho chữ hiển thị và địa chỉ liên kết.</p>
+          <p>Rê chuột trên lưới 5×5 để tạo bảng, hoặc chọn kích thước tùy ý. Hộp thoại riêng cho chữ hiển thị và đường dẫn.</p>
         </article>
         <article class="card">
           <h3>Phím tắt</h3>
@@ -201,9 +251,10 @@
         </article>
         <article class="card">
           <h3>Tô màu cú pháp ngay khi gõ</h3>
-          <p>Khung soạn thảo tự tô màu Markdown khi bạn gõ, kèm bộ đếm ký tự theo thời gian thực.</p>
+          <p>Khung soạn thảo tự tô màu Markdown và ký tự thoát ngay khi gõ, kèm bộ đếm ký tự trực tiếp.</p>
         </article>
       </div>
+
       <h3 class="sub">Xuất file</h3>
       <div class="cards">
         <article class="card">
@@ -223,11 +274,6 @@
           <p>Xuất lại đúng văn bản gốc, không đổi một ký tự, để dùng với Git, blog hay trang web tĩnh.</p>
         </article>
       </div>
-      <ul class="ticks">
-        <li>Mở file .md, .markdown hoặc .txt có sẵn của bạn bằng nút <b>Import</b>, hoặc sao chép toàn bộ Markdown chỉ với một cú bấm</li>
-        <li>Giao diện sáng và tối, mặc định theo hệ thống của bạn</li>
-        <li>Nội dung và chế độ xem gần nhất được lưu ngay trên máy, lần sau mở lại là thấy nguyên như cũ</li>
-      </ul>
     </div>
   </section>
 
@@ -237,10 +283,9 @@
       <p class="eyebrow">03 — Nhẹ, không làm phiền</p>
       <h2>Mở lên trong chớp mắt, và không gửi dữ liệu đi đâu cả.</h2>
       <p>
-        Phần mềm mở lên chưa tới 0,1 giây, lúc không làm gì chỉ tốn khoảng 5 MB RAM và không gửi
-        bất cứ thứ gì ra mạng: không tài khoản, không theo dõi, không tải gì lên. Một lý do nó
-        nhẹ được như vậy là Tauri v2 dùng luôn WebView có sẵn trong Windows để hiển thị, thay vì
-        đóng gói kèm cả một trình duyệt riêng.
+        Phần mềm mở lên chưa tới 0,1 giây, lúc nghỉ chỉ tốn khoảng 5 MB RAM và không gửi bất cứ
+        thứ gì ra mạng: không tài khoản, không theo dõi, không tải lên. Tauri v2 tận dụng sẵn
+        WebView của Windows thay vì đóng gói kèm cả một trình duyệt riêng.
       </p>
       <div class="meter">
         <div class="meter-row">
@@ -253,7 +298,7 @@
           <span class="meter-bar"><i style="--v:100%"></i></span>
           <span class="meter-val">~150 MB</span>
         </div>
-        <p class="meter-note">Dung lượng file tải về. Markdown Live là một file portable duy nhất; app Electron thường phải đóng gói kèm cả một bản Chromium riêng. Đây là số đo trên một máy của chúng tôi, nên bạn cứ tự xem kích thước file rồi hãy tin.</p>
+        <p class="meter-note">Dung lượng file tải về. Markdown Live là một file portable duy nhất; app Electron thường phải kèm thêm cả bản Chromium riêng.</p>
       </div>
       <ul class="ticks tight">
         <li>Giấy phép MIT: miễn phí, mã nguồn mở, bạn đọc được từng dòng code</li>
@@ -262,7 +307,6 @@
       </ul>
     </div>
 
-    <!-- hai cửa sổ app: Markdown Live mở xong nằm trên, app Electron còn đang tải nằm dưới -->
     <figure class="duo reveal" role="img"
             aria-label="Hai cửa sổ app: Markdown Live, dựng trên Tauri, đã mở xong và nằm ở trước; app Electron thông thường phía sau vẫn đang tải.">
       <div class="win big" aria-hidden="true">
@@ -278,18 +322,79 @@
     </figure>
   </section>
 
-  <!-- ─────────────────── 5 · PLAYGROUND / OUTPUT ──────────────────── -->
+  <!-- ─────────────────── 5 · GALLERY & DOWNLOAD ──────────────────── -->
   <section id="s-play" class="sec play" data-align="center">
     <div class="play-head reveal">
-      <p class="eyebrow">04 — Tải phần mềm</p>
-      <h2>Toàn cảnh phần mềm, ở cả chế độ sáng và tối.</h2>
+      <p class="eyebrow">04 — Ảnh thực tế &amp; tải phần mềm</p>
+      <h2>Xem cận cảnh từng góc giao diện.</h2>
+      <p class="play-sub">Bấm vào bất kỳ ảnh nào để mở toàn màn hình và phóng to xem chi tiết.</p>
     </div>
-    <figure class="shot reveal">
-      <img class="shot-dark" src="./images/dark-mode.webp" width="1592" height="902" decoding="async"
-           alt="Phần mềm Markdown Live trên máy tính: mã Markdown ở bên trái, bản xem trước trực tiếp ở bên phải, thanh công cụ có các nút chia khung, cuộn đồng bộ, đặt lại, sao chép, nhập (Import) và xuất (Export).">
-      <img class="shot-light" src="./images/light-mode.webp" width="1591" height="905" decoding="async"
-           alt="Phần mềm Markdown Live trên máy tính: mã Markdown ở bên trái, bản xem trước trực tiếp ở bên phải, thanh công cụ có các nút chia khung, cuộn đồng bộ, đặt lại, sao chép, nhập (Import) và xuất (Export).">
-    </figure>
+
+    <!--
+      Muốn thêm ảnh mới (VD: math.webp, mermaid.webp, export.webp):
+      thả file vào ./images/ rồi copy 1 thẻ <button class="g-card"> bên dưới và tăng data-lb-index.
+    -->
+    <div class="gallery reveal">
+      <button type="button" class="g-card" data-lb-index="2"
+        data-lb-src="./images/dark-mode.webp"
+        data-lb-alt="Toàn cảnh Markdown Live chế độ tối"
+        data-lb-caption="Chế độ tối — dịu mắt khi viết báo cáo hoặc ghi chú vào ban đêm.">
+        <span class="g-frame">
+          <img class="crop-none" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <span class="g-zoom">Phóng to ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Chế độ tối — Toàn cảnh</b>
+          <span>Chia đôi soạn thảo &amp; xem trước, tô màu cú pháp rõ ràng</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="3"
+        data-lb-src="./images/light-mode.webp"
+        data-lb-alt="Toàn cảnh Markdown Live chế độ sáng"
+        data-lb-caption="Chế độ sáng — độ tương phản sạch như trang giấy, dễ đọc ban ngày.">
+        <span class="g-frame">
+          <img class="crop-none" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
+          <span class="g-zoom">Phóng to ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Chế độ sáng — Toàn cảnh</b>
+          <span>Giao diện sáng gọn gàng, sạch sẽ khi làm việc văn phòng</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="4"
+        data-lb-src="./images/dark-mode.webp"
+        data-lb-src-light="./images/light-mode.webp"
+        data-lb-alt="Cận cảnh tab file và thanh công cụ định dạng"
+        data-lb-caption="Thanh điều khiển phía trên — mở nhiều file bằng tab, lưu/xuất nhanh và bấm nút định dạng không cần nhớ code.">
+        <span class="g-frame">
+          <img class="crop-toolbar shot-dark" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <img class="crop-toolbar shot-light" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
+          <span class="g-zoom">Phóng to ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Cận cảnh: Tab &amp; Thanh công cụ</b>
+          <span>Open, Recent, Save As, Export &amp; nút định dạng một chạm</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="5"
+        data-lb-src="./images/light-mode.webp"
+        data-lb-src-light="./images/dark-mode.webp"
+        data-lb-alt="Cận cảnh trang xem trước và bộ đếm ký tự"
+        data-lb-caption="Bản xem trước thực tế — tiêu đề phân cấp đẹp, danh sách rõ ràng, thẻ code nổi bật và bộ đếm ký tự trực tiếp.">
+        <span class="g-frame">
+          <img class="crop-preview shot-dark" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
+          <img class="crop-preview shot-light" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <span class="g-zoom">Phóng to ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Cận cảnh: Trang xem trước</b>
+          <span>Kiểu chữ dễ đọc, ô code đẹp &amp; đếm 7315 chars tức thì</span>
+        </span>
+      </button>
+    </div>
 
     <div class="qa reveal">
       <div>
@@ -297,7 +402,7 @@
         <ol class="steps">
           <li><b>Tải file về.</b> Vào <a href="https://github.com/UyTran0610/markdown-live-app/releases/latest">trang Releases</a>, chọn file có tên kết thúc bằng <b>portable.exe</b> (khoảng 13 MB).</li>
           <li><b>Mở lên dùng.</b> Nhấp đúp là chạy, không cần cài đặt: để file ở thư mục nào cũng được. Cần Windows 10 hoặc 11 bản 64-bit.</li>
-          <li><b>Nếu Windows hiện cảnh báo</b> ở lần mở đầu tiên, hãy bấm <b>More info</b> rồi <b>Run anyway</b>. Đây là cảnh báo quen thuộc với phần mềm chưa mua chứng chỉ ký số, không có nghĩa là file chứa mã độc.</li>
+          <li><b>Nếu Windows hiện cảnh báo</b> ở lần mở đầu tiên, bấm <b>More info</b> rồi <b>Run anyway</b>. Đây là cảnh báo thường gặp với phần mềm chưa mua chứng chỉ ký số.</li>
         </ol>
       </div>
 
@@ -306,35 +411,35 @@
         <div class="faq">
           <details>
             <summary>Tôi có cần biết Markdown không?</summary>
-            <p>Không cần. Thanh công cụ phía trên khung soạn thảo có sẵn các nút cho tiêu đề, in đậm, danh sách, bảng, liên kết, code, trích dẫn, công thức toán và sơ đồ. Bạn chỉ cần bấm nút, phần mềm sẽ tự viết cú pháp giúp. Nếu đã biết Markdown thì cứ gõ thẳng, phần xem trước vẫn theo kịp.</p>
+            <p>Không cần. Thanh công cụ phía trên có sẵn nút tiêu đề, in đậm, danh sách, bảng, liên kết, code, trích dẫn, công thức toán và sơ đồ — bấm nút là phần mềm tự chèn cú pháp.</p>
           </details>
           <details>
             <summary>Có thật sự miễn phí không?</summary>
-            <p>Có. Phần mềm miễn phí và mã nguồn mở theo giấy phép MIT: không cần tài khoản, không có bản dùng thử, không quảng cáo, không thu thập dữ liệu. Tài liệu của bạn không bao giờ bị tải lên đâu cả.</p>
+            <p>Có. Miễn phí và mã nguồn mở theo giấy phép MIT: không cần tài khoản, không dùng thử, không quảng cáo, không thu thập dữ liệu.</p>
           </details>
           <details>
             <summary>Có cần kết nối internet không?</summary>
-            <p>Không. Sau khi tải về, Markdown Live chạy hoàn toàn offline: trên máy bay hay lúc mất mạng vẫn dùng bình thường.</p>
+            <p>Không. Sau khi tải về, Markdown Live chạy hoàn toàn offline.</p>
           </details>
           <details>
             <summary>Nên tải file nào?</summary>
-            <p>Trên trang Releases, hãy chọn file .exe có chữ <b>portable</b> trong tên. File này nặng khoảng 13 MB, chạy được trên Windows 10 và 11 bản 64-bit. Nếu bên cạnh có cả bộ cài .msi thì dùng cái nào cũng được, nhưng nên ưu tiên file portable.</p>
+            <p>Trên trang Releases, hãy chọn file .exe có chữ <b>portable</b> trong tên (~13 MB, Windows 10/11 64-bit).</p>
           </details>
           <details>
             <summary>Windows báo “Windows protected your PC”</summary>
-            <p>Đây là điều bình thường. Dự án là mã nguồn mở và chưa được ký số, nên Windows hiện cảnh báo “Unknown publisher” (nhà phát hành không xác định). Bạn bấm <b>More info</b> rồi <b>Run anyway</b>.</p>
+            <p>Điều bình thường với dự án mã nguồn mở chưa ký số. Bấm <b>More info</b> rồi <b>Run anyway</b>.</p>
           </details>
           <details>
             <summary>Nhấp đúp mà phần mềm không mở</summary>
-            <p>Nếu nhấp đúp không có phản ứng gì, hãy nhấp chuột phải vào file → <b>Properties</b> → tích chọn <b>Unblock</b> → <b>Apply</b> → <b>OK</b>.</p>
+            <p>Nhấp chuột phải vào file → <b>Properties</b> → tích chọn <b>Unblock</b> → <b>Apply</b> → <b>OK</b>.</p>
           </details>
           <details>
-            <summary>Tôi có mở được file Markdown mình đã có không?</summary>
-            <p>Được. Bấm <b>Import</b> ở thanh trên cùng rồi chọn file .md, .markdown hoặc .txt. Khi xuất ngược lại ra .md, văn bản vẫn giữ nguyên như ban đầu.</p>
+            <summary>Tôi có mở được file Markdown có sẵn không?</summary>
+            <p>Được. Mở trực tiếp file .md, .markdown hoặc .txt ngay trong app. Khi xuất lại ra .md, văn bản giữ nguyên như ban đầu.</p>
           </details>
           <details>
             <summary>Nội dung tôi viết có được lưu lại không?</summary>
-            <p>Phần mềm tự lưu nội dung và chế độ xem gần nhất ngay trên máy, lần sau mở lại sẽ khôi phục. Nếu muốn giữ thêm một bản riêng, bạn nên xuất ra file.</p>
+            <p>Có. Phần mềm tự lưu nội dung và chế độ xem gần nhất trên máy, lần sau mở lại sẽ khôi phục. Bạn cũng có thể Save As hoặc Export bất cứ lúc nào.</p>
           </details>
           <details>
             <summary>Có chạy được trên macOS hoặc Linux không?</summary>
@@ -360,6 +465,23 @@
   </section>
 
 </main>
+
+<!-- Hộp phóng to ảnh toàn màn hình -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+  <div class="lb-top">
+    <span class="lb-count">1 / 6</span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn lb-zoom">Phóng to</button>
+      <button type="button" class="lb-btn lb-close" aria-label="Đóng">Đóng ✕</button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button type="button" class="lb-nav lb-prev" aria-label="Ảnh trước">‹</button>
+    <img class="lb-img" src="./images/dark-mode.webp" alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Ảnh tiếp theo">›</button>
+  </div>
+  <p class="lb-caption"></p>
+</div>
 
 <noscript>
   <div class="noscript">
