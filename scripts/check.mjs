@@ -18,8 +18,9 @@ globalThis.innerWidth = 1600;
 globalThis.innerHeight = VH;
 globalThis.scrollY = 0;
 globalThis.addEventListener = () => {};
-/* 4 section đầu 0.9 viewport, section cuối 1.26 viewport -> giống hệt styles.css */
-const HEIGHTS = [0.9 * VH, 0.9 * VH, 0.9 * VH, 0.9 * VH, 1.26 * VH];
+/* hero 1.0 viewport, 3 section giữa 0.9, section cuối 1.2 -> theo min-height styles.css
+   (hero 100svh, thường 90svh, play 120svh). Nội dung thật có thể cao hơn min-height. */
+const HEIGHTS = [1.0 * VH, 0.9 * VH, 0.9 * VH, 0.9 * VH, 1.2 * VH];
 const DOC_H = HEIGHTS.reduce((a, b) => a + b, 0);
 globalThis.document = { documentElement: { scrollHeight: DOC_H } };
 
@@ -62,10 +63,10 @@ const ok = (msg) => { checks++; console.log('  ok  ' + msg); };
   const at = (y) => { globalThis.scrollY = y; return rig.update(1 / 60); };
 
   assert.equal(at(0), 0, 'đầu trang phải là u = 0 (keyframe hero)');
-  assert.equal(at(0.9 * VH), 1 / N, 'khi section 1 chạm đỉnh viewport -> u = 0.2 (keyframe split)');
-  assert.equal(at(1.8 * VH), 2 / N, 'section 2 -> u = 0.4 (keyframe math)');
-  assert.equal(at(2.7 * VH), 3 / N, 'section 3 -> u = 0.6 (keyframe perf)');
-  assert.equal(at(3.6 * VH), 4 / N, 'section 4 -> u = 0.8 (keyframe outro)');
+  assert.equal(at(1.0 * VH), 1 / N, 'khi section 1 chạm đỉnh viewport -> u = 0.2 (keyframe split)');
+  assert.equal(at(1.9 * VH), 2 / N, 'section 2 -> u = 0.4 (keyframe math)');
+  assert.equal(at(2.8 * VH), 3 / N, 'section 3 -> u = 0.6 (keyframe perf)');
+  assert.equal(at(3.7 * VH), 4 / N, 'section 4 -> u = 0.8 (keyframe outro)');
   assert.equal(at(maxScroll), 1, 'cuối trang phải là u = 1 (keyframe cuối của curve)');
 
   // monotonic: u không được lùi khi cuộn xuống
