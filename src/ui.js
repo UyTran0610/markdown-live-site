@@ -365,7 +365,9 @@ export function createUI({ onTheme, onPointer }) {
 
   /* ── Lightbox toàn màn hình cho bộ sưu tập ảnh ─────────── */
   const lb = document.getElementById('lightbox');
-  const triggers = [...document.querySelectorAll('[data-lb-index]')];
+  const triggers = [...document.querySelectorAll('.gallery [data-lb-index]')];
+  const shortcuts = [...document.querySelectorAll('[data-lb-open]')];
+
   if (lb && triggers.length) {
     const lbImg = lb.querySelector('.lb-img');
     const lbCap = lb.querySelector('.lb-caption');
@@ -376,9 +378,18 @@ export function createUI({ onTheme, onPointer }) {
     const btnZoom = lb.querySelector('.lb-zoom');
     const stage = lb.querySelector('.lb-stage');
 
+    // Lấy URL đã được Vite rewrite từ thẻ <img> sẵn có trong cùng thẻ .g-card
+    const resolveItemSrcs = (el) => {
+      const darkImg = el.querySelector('img.shot-dark') || el.querySelector('img');
+      const lightImg = el.querySelector('img.shot-light');
+      return {
+        src: darkImg?.getAttribute('src') || '',
+        srcLight: lightImg?.getAttribute('src') || '',
+      };
+    };
+
     const items = triggers.map((el) => ({
-      src: el.dataset.lbSrc,
-      srcLight: el.dataset.lbSrcLight || '',
+      ...resolveItemSrcs(el),
       alt: el.dataset.lbAlt || '',
       caption: el.dataset.lbCaption || '',
     }));
@@ -386,6 +397,16 @@ export function createUI({ onTheme, onPointer }) {
     let current = 0;
     let zoomed = false;
     let lastFocus = null;
+    let closeTimer = 0;
+    const zoomLabel = btnZoom?.textContent || (langVi ? 'Phóng to' : 'Zoom');
+    const unzoomLabel = langVi ? 'Thu nhỏ' : 'Reset zoom';
+
+    const setZoomUI = (on) => {
+      zoomed = on;
+      stage.classList.toggle('is-zoomed', on);
+      if (btnZoom) btnZoom.textContent = on ? unzoomLabel : zoomLabel;
+      if (!on) lbImg.style.transformOrigin = '50% 50%';
+    };
 
     const show = (index) => {
       current = (index + items.length) % items.length;
@@ -395,12 +416,11 @@ export function createUI({ onTheme, onPointer }) {
       lbImg.alt = item.alt;
       lbCap.textContent = item.caption;
       lbCount.textContent = `${current + 1} / ${items.length}`;
-      zoomed = false;
-      stage.classList.remove('is-zoomed');
-      lbImg.style.transformOrigin = '50% 50%';
+      setZoomUI(false);
     };
 
     const open = (index) => {
+      clearTimeout(closeTimer);
       lastFocus = document.activeElement;
       show(index);
       lb.hidden = false;
@@ -412,28 +432,38 @@ export function createUI({ onTheme, onPointer }) {
     const close = () => {
       lb.classList.remove('open');
       document.body.style.overflow = '';
-      setTimeout(() => {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
         lb.hidden = true;
         lastFocus?.focus?.();
       }, 220);
     };
 
     const toggleZoom = (e) => {
-      zoomed = !zoomed;
-      stage.classList.toggle('is-zoomed', zoomed);
-      if (zoomed && e && e.clientX) {
+      const next = !zoomed;
+      if (next && typeof e?.clientX === 'number') {
         const r = lbImg.getBoundingClientRect();
-        const px = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-        const py = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
-        lbImg.style.transformOrigin = `${px}% ${py}%`;
-      } else {
-        lbImg.style.transformOrigin = '50% 50%';
+        if (r.width > 0 && r.height > 0) {
+          const px = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+          const py = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+          lbImg.style.transformOrigin = `${px}% ${py}%`;
+        }
       }
+      setZoomUI(next);
     };
 
-    triggers.forEach((el) => {
-      el.addEventListener('click', () => open(Number(el.dataset.lbIndex)));
+    triggers.forEach((el, i) => {
+      el.addEventListener('click', () => open(i));
     });
+    shortcuts.forEach((el) => {
+      el.addEventListener('click', () => {
+        const target = el.dataset.lbOpen === 'workspace'
+          ? (light ? 1 : 0)
+          : Number(el.dataset.lbOpen);
+        if (Number.isFinite(target)) open(target);
+      });
+    });
+
     btnPrev?.addEventListener('click', () => show(current - 1));
     btnNext?.addEventListener('click', () => show(current + 1));
     btnClose?.addEventListener('click', close);

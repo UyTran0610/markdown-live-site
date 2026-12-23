@@ -93,11 +93,7 @@
               <button type="button" class="pill" data-compare-set="100">Dark</button>
               <button type="button" class="pill is-active" data-compare-set="50">50 / 50</button>
               <button type="button" class="pill" data-compare-set="0">Light</button>
-              <button type="button" class="pill" data-lb-index="0"
-                data-lb-src="./images/dark-mode.webp"
-                data-lb-src-light="./images/light-mode.webp"
-                data-lb-alt="Markdown Live desktop app workspace"
-                data-lb-caption="The full workspace, with file tabs, toolbar, a syntax-highlighted Markdown editor and a live preview.">Expand ↗</button>
+              <button type="button" class="pill" data-lb-open="workspace">Expand ↗</button>
             </div>
           </div>
           <div class="compare" data-compare>
@@ -175,11 +171,7 @@
       </div>
       <div class="tour-foot">
         <figcaption class="tour-caption">The full split view. Drag the divider between editor and preview whenever you like.</figcaption>
-        <button type="button" class="pill" data-lb-index="1"
-          data-lb-src="./images/dark-mode.webp"
-          data-lb-src-light="./images/light-mode.webp"
-          data-lb-alt="Markdown Live split view"
-          data-lb-caption="Markdown Live follows your system theme, and you can switch it yourself. Click the image to zoom in.">Zoom ↗</button>
+        <button type="button" class="pill" data-lb-open="workspace">Zoom ↗</button>
       </div>
     </figure>
   </section>
@@ -331,10 +323,9 @@
     </div>
 
     <div class="gallery reveal">
-      <button type="button" class="g-card" data-lb-index="2"
-        data-lb-src="./images/dark-mode.webp"
-        data-lb-alt="Markdown Live Dark mode full workspace"
-        data-lb-caption="Dark mode gives you a comfortable, low-glare workspace for late-night writing.">
+      <button type="button" class="g-card" data-lb-index="0"
+        data-lb-alt="Markdown Live full workspace in Dark mode"
+        data-lb-caption="The full workspace in Dark mode — low-glare for late-night writing, with file tabs, toolbar, a syntax-highlighted Markdown editor and live preview. Follows your system theme, or switch it yourself. Click the image to zoom in.">
         <span class="g-frame">
           <img class="crop-none" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
           <span class="g-zoom">Zoom ↗</span>
@@ -345,8 +336,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="3"
-        data-lb-src="./images/light-mode.webp"
+      <button type="button" class="g-card" data-lb-index="1"
         data-lb-alt="Markdown Live Light mode full workspace"
         data-lb-caption="Light mode offers crisp, paper-like contrast for bright rooms and daytime editing.">
         <span class="g-frame">
@@ -359,9 +349,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="4"
-        data-lb-src="./images/math-dark.webp"
-        data-lb-src-light="./images/math-light.webp"
+      <button type="button" class="g-card" data-lb-index="2"
         data-lb-alt="LaTeX and KaTeX mathematical formulas rendered live"
         data-lb-caption="Inline equations, multi-line Maxwell's equations and matrices, all typeset with KaTeX.">
         <span class="g-frame">
@@ -375,9 +363,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="5"
-        data-lb-src="./images/mermaid-dark.webp"
-        data-lb-src-light="./images/mermaid-light.webp"
+      <button type="button" class="g-card" data-lb-index="3"
         data-lb-alt="Mermaid flowcharts and sequence diagrams rendered from text"
         data-lb-caption="Mermaid turns a few lines of plain text into flowcharts and sequence diagrams.">
         <span class="g-frame">
@@ -391,9 +377,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="6"
-        data-lb-src="./images/code-alerts-dark.webp"
-        data-lb-src-light="./images/code-alerts-light.webp"
+      <button type="button" class="g-card" data-lb-index="4"
         data-lb-alt="Syntax highlighted code blocks and GitHub-style alert boxes"
         data-lb-caption="JavaScript and Python syntax colours, shown alongside Tip and Important callouts.">
         <span class="g-frame">
@@ -407,9 +391,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="7"
-        data-lb-src="./images/dark-mode.webp"
-        data-lb-src-light="./images/light-mode.webp"
+      <button type="button" class="g-card" data-lb-index="5"
         data-lb-alt="Close-up of file tabs, menu bar and formatting toolbar"
         data-lb-caption="The top controls let you open several files in tabs, save and export quickly, and click a button instead of remembering Markdown.">
         <span class="g-frame">
@@ -423,8 +405,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="8"
-        data-lb-src="./images/export-pdf.webp"
+      <button type="button" class="g-card" data-lb-index="6"
         data-lb-alt="10-page vector PDF exported from Markdown Live"
         data-lb-caption="A 10-page PDF export with crisp, selectable vector text, keeping headings, alerts, maths and diagrams.">
         <span class="g-frame">
@@ -437,8 +418,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="9"
-        data-lb-src="./images/export-word.webp"
+      <button type="button" class="g-card" data-lb-index="7"
         data-lb-alt="Exported Word docx document opened in Writer"
         data-lb-caption="The .docx export opens cleanly in Microsoft Word or LibreOffice Writer, with proper heading styles and lists.">
         <span class="g-frame">
@@ -525,7 +505,7 @@
 <!-- Fullscreen screenshot Lightbox -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
   <div class="lb-top">
-    <span class="lb-count">1 / 10</span>
+    <span class="lb-count">1 / 8</span>
     <div class="lb-actions">
       <button type="button" class="lb-btn lb-zoom">Zoom</button>
       <button type="button" class="lb-btn lb-close" aria-label="Close">Close ✕</button>

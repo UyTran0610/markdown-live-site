@@ -94,11 +94,7 @@
               <button type="button" class="pill" data-compare-set="100">Tối</button>
               <button type="button" class="pill is-active" data-compare-set="50">50 / 50</button>
               <button type="button" class="pill" data-compare-set="0">Sáng</button>
-              <button type="button" class="pill" data-lb-index="0"
-                data-lb-src="./images/dark-mode.webp"
-                data-lb-src-light="./images/light-mode.webp"
-                data-lb-alt="Toàn cảnh phần mềm Markdown Live"
-                data-lb-caption="Toàn cảnh không gian làm việc với nhiều tab, thanh công cụ, khung soạn thảo tô màu cú pháp và khung xem trước.">Phóng to ↗</button>
+              <button type="button" class="pill" data-lb-open="workspace">Phóng to ↗</button>
             </div>
           </div>
           <div class="compare" data-compare>
@@ -175,11 +171,7 @@
       </div>
       <div class="tour-foot">
         <figcaption class="tour-caption">Toàn cảnh hai khung. Bạn có thể kéo thanh chia ở giữa bất cứ lúc nào để nới rộng khung mình cần.</figcaption>
-        <button type="button" class="pill" data-lb-index="1"
-          data-lb-src="./images/dark-mode.webp"
-          data-lb-src-light="./images/light-mode.webp"
-          data-lb-alt="Toàn cảnh phần mềm Markdown Live"
-          data-lb-caption="Markdown Live tự theo giao diện sáng/tối của hệ thống và vẫn cho bạn đổi tay. Bấm vào ảnh trong hộp xem để phóng to.">Zoom ↗</button>
+        <button type="button" class="pill" data-lb-open="workspace">Zoom ↗</button>
       </div>
     </figure>
   </section>
@@ -331,10 +323,9 @@
     </div>
 
     <div class="gallery reveal">
-      <button type="button" class="g-card" data-lb-index="2"
-        data-lb-src="./images/dark-mode.webp"
-        data-lb-alt="Toàn cảnh Markdown Live chế độ tối"
-        data-lb-caption="Chế độ tối dịu mắt khi bạn viết báo cáo hoặc ghi chú vào ban đêm.">
+      <button type="button" class="g-card" data-lb-index="0"
+        data-lb-alt="Toàn cảnh không gian làm việc Markdown Live chế độ tối"
+        data-lb-caption="Toàn cảnh không gian làm việc ở chế độ tối dịu mắt khi viết ban đêm, gồm nhiều tab, thanh công cụ, khung soạn thảo tô màu cú pháp và khung xem trước. App tự theo giao diện sáng/tối của hệ thống hoặc cho phép đổi tay. Bấm vào ảnh để phóng to.">
         <span class="g-frame">
           <img class="crop-none" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
           <span class="g-zoom">Phóng to ↗</span>
@@ -345,8 +336,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="3"
-        data-lb-src="./images/light-mode.webp"
+      <button type="button" class="g-card" data-lb-index="1"
         data-lb-alt="Toàn cảnh Markdown Live chế độ sáng"
         data-lb-caption="Chế độ sáng tương phản rõ như trang giấy, dễ đọc vào ban ngày.">
         <span class="g-frame">
@@ -359,9 +349,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="4"
-        data-lb-src="./images/math-dark.webp"
-        data-lb-src-light="./images/math-light.webp"
+      <button type="button" class="g-card" data-lb-index="2"
         data-lb-alt="Công thức toán LaTeX và KaTeX hiển thị trực tiếp"
         data-lb-caption="Công thức LaTeX / KaTeX trong dòng, hệ phương trình nhiều dòng và ma trận đều hiển thị sắc nét ngay khi bạn viết.">
         <span class="g-frame">
@@ -375,9 +363,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="5"
-        data-lb-src="./images/mermaid-dark.webp"
-        data-lb-src-light="./images/mermaid-light.webp"
+      <button type="button" class="g-card" data-lb-index="3"
         data-lb-alt="Sơ đồ Mermaid vẽ trực tiếp từ văn bản"
         data-lb-caption="Với Mermaid, bạn vẽ flowchart và biểu đồ tuần tự chỉ bằng vài dòng văn bản thuần.">
         <span class="g-frame">
@@ -391,9 +377,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="6"
-        data-lb-src="./images/code-alerts-dark.webp"
-        data-lb-src-light="./images/code-alerts-light.webp"
+      <button type="button" class="g-card" data-lb-index="4"
         data-lb-alt="Khối code tô màu cú pháp và hộp lưu ý GFM Alerts"
         data-lb-caption="Code JavaScript và Python được tô màu cú pháp, đi cùng các hộp Tip, Important nổi bật như trên GitHub.">
         <span class="g-frame">
@@ -407,9 +391,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="7"
-        data-lb-src="./images/dark-mode.webp"
-        data-lb-src-light="./images/light-mode.webp"
+      <button type="button" class="g-card" data-lb-index="5"
         data-lb-alt="Cận cảnh tab file và thanh công cụ định dạng"
         data-lb-caption="Thanh điều khiển phía trên giúp bạn mở nhiều file bằng tab, lưu và xuất nhanh, định dạng bằng nút bấm mà không cần nhớ cú pháp.">
         <span class="g-frame">
@@ -423,8 +405,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="8"
-        data-lb-src="./images/export-pdf.webp"
+      <button type="button" class="g-card" data-lb-index="6"
         data-lb-alt="File PDF 10 trang xuất từ Markdown Live"
         data-lb-caption="Bản PDF 10 trang với chữ vector sắc nét, bôi đen và copy được, giữ trọn công thức và sơ đồ.">
         <span class="g-frame">
@@ -437,8 +418,7 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="9"
-        data-lb-src="./images/export-word.webp"
+      <button type="button" class="g-card" data-lb-index="7"
         data-lb-alt="File Word docx xuất từ Markdown Live"
         data-lb-caption="Bản Word (.docx) giữ nguyên cấp tiêu đề (Heading 1–6), danh sách và định dạng để bạn chỉnh sửa tiếp.">
         <span class="g-frame">
@@ -525,7 +505,7 @@
 <!-- Hộp phóng to ảnh toàn màn hình -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
   <div class="lb-top">
-    <span class="lb-count">1 / 10</span>
+    <span class="lb-count">1 / 8</span>
     <div class="lb-actions">
       <button type="button" class="lb-btn lb-zoom">Phóng to</button>
       <button type="button" class="lb-btn lb-close" aria-label="Đóng">Đóng ✕</button>
