@@ -300,14 +300,16 @@ h1, h2, .sub { text-wrap: balance; }
 .compare {
   --split: 50%;
   position: relative;
-  aspect-ratio: 1592 / 902;
   width: 100%;
   overflow: hidden;
   user-select: none;
   background: var(--bg);
 }
 .compare img {
-  display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+  display: block; width: 100%; height: auto; pointer-events: none;
+}
+.cmp-top img {
+  height: 100%; object-fit: contain;
 }
 .cmp-top {
   position: absolute; inset: 0;
@@ -368,6 +370,7 @@ h1, h2, .sub { text-wrap: balance; }
 
 /* ── Section 01: Interactive App Spotlight Tour ────────────── */
 .tour {
+  margin: 0;
   width: 100%; max-width: 48rem;
   border: 1px solid var(--line-2); border-radius: calc(var(--r) + 2px);
   background: var(--surface); box-shadow: var(--shadow);
@@ -392,11 +395,11 @@ h1, h2, .sub { text-wrap: balance; }
 }
 .tour-viewport {
   --sc: 1; --tx: 0%; --ty: 0%;
-  position: relative; aspect-ratio: 1592 / 902; overflow: hidden;
+  position: relative; overflow: hidden;
   background: var(--bg);
 }
 .tour-img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  display: block; width: 100%; height: auto;
   transform-origin: 0 0;
   transform: translate(var(--tx), var(--ty)) scale(var(--sc));
   transition: transform .8s var(--ease);
@@ -602,6 +605,7 @@ h1, h2, .sub { text-wrap: balance; }
   transform-origin: 0 0;
   transition: transform .6s var(--ease);
 }
+.g-frame img.crop-none { object-fit: contain; transform-origin: 50% 50%; }
 .g-card:hover .g-frame img.crop-none { transform: scale(1.03); }
 .g-frame img.crop-toolbar { transform: translate(0%, 0%) scale(1.85); }
 .g-card:hover .g-frame img.crop-toolbar { transform: translate(0%, 0%) scale(1.92); }

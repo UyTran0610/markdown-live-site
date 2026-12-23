@@ -330,10 +330,6 @@
       <p class="play-sub">Click any screenshot to open fullscreen and zoom into the details.</p>
     </div>
 
-    <!--
-      Muốn thêm ảnh mới (VD: math.webp, mermaid.webp, export.webp):
-      thả file vào ./images/ rồi copy 1 thẻ <button class="g-card"> bên dưới và tăng data-lb-index.
-    -->
     <div class="gallery reveal">
       <button type="button" class="g-card" data-lb-index="2"
         data-lb-src="./images/dark-mode.webp"
@@ -364,6 +360,54 @@
       </button>
 
       <button type="button" class="g-card" data-lb-index="4"
+        data-lb-src="./images/math-dark.webp"
+        data-lb-src-light="./images/math-light.webp"
+        data-lb-alt="LaTeX and KaTeX mathematical formulas rendered live"
+        data-lb-caption="LaTeX / KaTeX — inline equations, multi-line Maxwell's equations, and matrices rendered instantly.">
+        <span class="g-frame">
+          <img class="crop-none shot-dark" src="./images/math-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <img class="crop-none shot-light" src="./images/math-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>LaTeX &amp; KaTeX Maths</b>
+          <span>Inline equations, aligned blocks &amp; matrices rendered live</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="5"
+        data-lb-src="./images/mermaid-dark.webp"
+        data-lb-src-light="./images/mermaid-light.webp"
+        data-lb-alt="Mermaid flowcharts and sequence diagrams rendered from text"
+        data-lb-caption="Mermaid diagrams — flowcharts and sequence diagrams generated directly from plain text.">
+        <span class="g-frame">
+          <img class="crop-none shot-dark" src="./images/mermaid-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <img class="crop-none shot-light" src="./images/mermaid-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Mermaid Visual Diagrams</b>
+          <span>Flowcharts &amp; sequence diagrams built straight from text</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="6"
+        data-lb-src="./images/code-alerts-dark.webp"
+        data-lb-src-light="./images/code-alerts-light.webp"
+        data-lb-alt="Syntax highlighted code blocks and GitHub-style alert boxes"
+        data-lb-caption="Code highlighting &amp; GFM alerts — JavaScript/Python syntax colours alongside Tip and Important callouts.">
+        <span class="g-frame">
+          <img class="crop-none shot-dark" src="./images/code-alerts-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <img class="crop-none shot-light" src="./images/code-alerts-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Code Highlighting &amp; GFM Alerts</b>
+          <span>Coloured JS/Python blocks with Tip &amp; Important callouts</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="7"
         data-lb-src="./images/dark-mode.webp"
         data-lb-src-light="./images/light-mode.webp"
         data-lb-alt="Close-up of file tabs, menu bar and formatting toolbar"
@@ -379,19 +423,31 @@
         </span>
       </button>
 
-      <button type="button" class="g-card" data-lb-index="5"
-        data-lb-src="./images/light-mode.webp"
-        data-lb-src-light="./images/dark-mode.webp"
-        data-lb-alt="Close-up of rendered preview page and character count"
-        data-lb-caption="Rendered preview — clean headings, lists, inline code pills, escape characters, and live character counter.">
+      <button type="button" class="g-card" data-lb-index="8"
+        data-lb-src="./images/export-pdf.webp"
+        data-lb-alt="10-page vector PDF exported from Markdown Live"
+        data-lb-caption="PDF export — crisp selectable vector text across all 10 pages, preserving headings, alerts, maths and diagrams.">
         <span class="g-frame">
-          <img class="crop-preview shot-dark" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
-          <img class="crop-preview shot-light" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
+          <img class="crop-none" src="./images/export-pdf.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <span class="g-zoom">Zoom ↗</span>
         </span>
         <span class="g-meta">
-          <b>Close-up: Rendered Preview</b>
-          <span>Clean page typography, code badges &amp; 7315 chars counter</span>
+          <b>Exported PDF Output</b>
+          <span>Crisp vector typography with selectable text &amp; page thumbnails</span>
+        </span>
+      </button>
+
+      <button type="button" class="g-card" data-lb-index="9"
+        data-lb-src="./images/export-word.webp"
+        data-lb-alt="Exported Word docx document opened in Writer"
+        data-lb-caption="Word (.docx) export — opens cleanly in Microsoft Word or LibreOffice Writer with proper heading styles and lists.">
+        <span class="g-frame">
+          <img class="crop-none" src="./images/export-word.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+          <span class="g-zoom">Zoom ↗</span>
+        </span>
+        <span class="g-meta">
+          <b>Exported Word (.docx) Output</b>
+          <span>Editable document preserving heading levels &amp; formatting</span>
         </span>
       </button>
     </div>
@@ -469,7 +525,7 @@
 <!-- Fullscreen screenshot Lightbox -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
   <div class="lb-top">
-    <span class="lb-count">1 / 6</span>
+    <span class="lb-count">1 / 10</span>
     <div class="lb-actions">
       <button type="button" class="lb-btn lb-zoom">Zoom</button>
       <button type="button" class="lb-btn lb-close" aria-label="Close">Close ✕</button>
