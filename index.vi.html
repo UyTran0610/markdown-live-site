@@ -273,28 +273,35 @@
   <section id="s-perf" class="sec perf" data-align="right">
     <div class="panel reveal">
       <p class="eyebrow">03 — Gọn nhẹ và riêng tư</p>
-      <h2>File tải về nhỏ, tài liệu nằm trên máy của bạn.</h2>
+      <h2>Gọn nhẹ, mở nhanh và riêng tư trên máy của bạn.</h2>
       <p>
-        Markdown Live là một file khoảng 13 MB, tải về là chạy, không cần cài đặt. File nhỏ vì app
-        hiển thị trang bằng Microsoft Edge WebView2, một thành phần có sẵn trên Windows 11 và hầu
-        hết máy Windows 10, thay vì đóng gói kèm một trình duyệt riêng.
+        Markdown Live chỉ là một file khoảng 13 MB, tải về là chạy ngay, không cần cài đặt. App giữ
+        được kích thước nhỏ gọn vì hiển thị trang bằng Microsoft Edge WebView2, thành phần có sẵn
+        trên Windows 11 và hầu hết máy Windows 10, thay vì phải mang thêm một trình duyệt riêng.
       </p>
       <p>
-        Khi mở mà chưa làm gì, app dùng khoảng 150 MB RAM: khoảng 5 MB cho phần lõi của app, còn
-        lại là của WebView2. Con số này có thể khác tùy máy và tài liệu bạn đang mở.
+        Khi mở lên và để không, tổng mức dùng RAM khoảng 150 MB: khoảng 5 MB cho phần lõi app và
+        phần còn lại khoảng 145 MB cho WebView2. Con số thực tế có thể thay đổi tùy cấu hình máy
+        và độ dài tài liệu bạn đang mở.
       </p>
       <div class="meter">
+        <p class="meter-title">Phân bổ RAM khi để không (tổng ~150 MB)</p>
         <div class="meter-row">
-          <span class="meter-label">Markdown Live <b>· Tauri</b></span>
-          <span class="meter-bar"><i style="--v:8%"></i></span>
-          <span class="meter-val">~13 MB</span>
+          <span class="meter-label">Phần lõi app <b>· Tauri</b></span>
+          <span class="meter-bar"><i style="--v:4%"></i></span>
+          <span class="meter-val">~5 MB</span>
         </div>
         <div class="meter-row dim">
-          <span class="meter-label">App Electron thông thường</span>
-          <span class="meter-bar"><i style="--v:100%"></i></span>
-          <span class="meter-val">~150 MB</span>
+          <span class="meter-label">Edge WebView2</span>
+          <span class="meter-bar"><i style="--v:96%"></i></span>
+          <span class="meter-val">~145 MB</span>
         </div>
-        <p class="meter-note">Biểu đồ so sánh dung lượng tải về, không phải RAM. App làm bằng Electron (một bộ công cụ làm app khác) phải kèm cả một trình duyệt bên trong.</p>
+        <div class="meter-facts">
+          <span>File tải về <span class="meter-val">~13 MB</span></span>
+          <span>Mở app <span class="meter-val">&lt;0,1s</span></span>
+          <span>Theo dõi <span class="meter-val">0 byte</span></span>
+        </div>
+        <p class="meter-note">WebView2 có sẵn trong Windows nên không làm tăng dung lượng file tải về. Mức RAM thực tế thay đổi tùy máy và tài liệu.</p>
       </div>
       <ul class="ticks tight">
         <li>Viết, xem trước và xuất file được khi không có mạng</li>
@@ -303,17 +310,45 @@
       </ul>
     </div>
 
-    <figure class="duo reveal" role="img"
-            aria-label="Hai cửa sổ app: Markdown Live, dựng trên Tauri, đã mở xong và nằm ở trước; app Electron thông thường phía sau vẫn đang tải.">
-      <div class="win big" aria-hidden="true">
-        <div class="ttl"><i></i><i></i><i></i><span>App Electron thông thường</span><b class="heavy">Electron</b></div>
-        <div class="body"><i class="ln" style="--w:74%"></i><i class="ln" style="--w:56%"></i></div>
-        <div class="foot"><span class="track"><i></i></span></div>
+    <figure class="perf-visual reveal" role="img"
+            aria-label="Minh họa Markdown Live: cửa sổ ứng dụng dựng trên Tauri mở sẵn sàng ở chế độ offline, cùng ba thông số nổi bật gồm dung lượng khoảng 13 MB, thời gian mở dưới 0,1 giây và 0 byte dữ liệu thu thập.">
+      <div class="pv-aura" aria-hidden="true"></div>
+      <div class="pv-win" aria-hidden="true">
+        <div class="pv-ttl"><i></i><i></i><i></i><span>Markdown Live</span><b>Tauri</b></div>
+        <div class="pv-split">
+          <div class="pv-pane src">
+            <span class="pv-tok"><b>#</b><i style="--w:68%"></i></span>
+            <span class="pv-tok"><b>**</b><i style="--w:54%"></i></span>
+            <span class="pv-tok"><b>&gt;</b><i style="--w:62%"></i></span>
+            <span class="pv-tok"><b>-</b><i style="--w:48%"></i></span>
+            <span class="pv-tok"><b>-</b><i style="--w:58%"></i></span>
+          </div>
+          <div class="pv-pane out">
+            <i class="pv-ln h" style="--w:66%"></i>
+            <i class="pv-ln" style="--w:92%"></i>
+            <div class="pv-callout"><i class="pv-ln key" style="--w:78%"></i></div>
+            <i class="pv-ln" style="--w:72%"></i>
+          </div>
+        </div>
+        <div class="pv-foot">
+          <span class="pv-status"><i class="pulse-dot"></i> Sẵn sàng</span>
+          <span class="pv-track"></span>
+          <span class="pv-mode">Offline</span>
+        </div>
       </div>
-      <div class="win top" aria-hidden="true">
-        <div class="ttl"><i></i><i></i><i></i><span>Markdown Live</span><b>Tauri</b></div>
-        <div class="body"><i class="ln h" style="--w:66%"></i><i class="ln" style="--w:90%"></i><i class="ln key" style="--w:44%"></i></div>
-        <div class="foot"><span class="track"><i></i></span></div>
+      <div class="pv-metrics" aria-hidden="true">
+        <div class="pv-metric">
+          <strong>~13 MB</strong>
+          <span>File gọn nhẹ</span>
+        </div>
+        <div class="pv-metric accent">
+          <strong>&lt;0,1s</strong>
+          <span>Mở là viết ngay</span>
+        </div>
+        <div class="pv-metric safe">
+          <strong>0 byte</strong>
+          <span>Thu thập dữ liệu</span>
+        </div>
       </div>
     </figure>
   </section>

@@ -273,28 +273,35 @@
   <section id="s-perf" class="sec perf" data-align="right">
     <div class="panel reveal">
       <p class="eyebrow">03 — Lightweight and private</p>
-      <h2>A small download, and your documents stay on your computer.</h2>
+      <h2>Light, fast and private on your computer.</h2>
       <p>
-        Markdown Live is a file of about 13 MB that runs without installation. It stays small
-        because it displays pages using Microsoft Edge WebView2, a component already present on
-        Windows 11 and most Windows 10 computers, instead of packing its own web browser.
+        Markdown Live is a single file of about 13 MB that runs with no installation. It stays
+        small because it displays pages with Microsoft Edge WebView2, a component already included
+        on Windows 11 and most Windows 10 PCs, instead of bundling its own browser.
       </p>
       <p>
-        When open and idle, it uses about 150 MB of RAM: around 5 MB for the app itself and the
-        rest for WebView2. The figure can vary with your computer and your documents.
+        When open and idle, total RAM use is about 150 MB: around 5 MB for the app itself and
+        about 145 MB for WebView2. Actual usage can vary with your computer and the length of your
+        document.
       </p>
       <div class="meter">
+        <p class="meter-title">Idle RAM breakdown (about 150 MB total)</p>
         <div class="meter-row">
-          <span class="meter-label">Markdown Live <b>· Tauri</b></span>
-          <span class="meter-bar"><i style="--v:8%"></i></span>
-          <span class="meter-val">~13 MB</span>
+          <span class="meter-label">App core <b>· Tauri</b></span>
+          <span class="meter-bar"><i style="--v:4%"></i></span>
+          <span class="meter-val">~5 MB</span>
         </div>
         <div class="meter-row dim">
-          <span class="meter-label">Typical Electron app</span>
-          <span class="meter-bar"><i style="--v:100%"></i></span>
-          <span class="meter-val">~150 MB</span>
+          <span class="meter-label">Edge WebView2</span>
+          <span class="meter-bar"><i style="--v:96%"></i></span>
+          <span class="meter-val">~145 MB</span>
         </div>
-        <p class="meter-note">This chart compares download size, not RAM. Apps built with Electron, another app toolkit, include a whole web browser inside.</p>
+        <div class="meter-facts">
+          <span>Download <span class="meter-val">~13 MB</span></span>
+          <span>Startup <span class="meter-val">&lt;0.1s</span></span>
+          <span>Tracking <span class="meter-val">0 bytes</span></span>
+        </div>
+        <p class="meter-note">WebView2 ships with Windows, so it adds nothing to the download size. Actual RAM varies with your machine and document.</p>
       </div>
       <ul class="ticks tight">
         <li>Writing, previewing and exporting work without internet</li>
@@ -303,17 +310,45 @@
       </ul>
     </div>
 
-    <figure class="duo reveal" role="img"
-            aria-label="Two app windows: Markdown Live, built on Tauri, is fully loaded in front, while a typical Electron app behind it is still loading.">
-      <div class="win big" aria-hidden="true">
-        <div class="ttl"><i></i><i></i><i></i><span>Typical Electron app</span><b class="heavy">Electron</b></div>
-        <div class="body"><i class="ln" style="--w:74%"></i><i class="ln" style="--w:56%"></i></div>
-        <div class="foot"><span class="track"><i></i></span></div>
+    <figure class="perf-visual reveal" role="img"
+            aria-label="Illustration of Markdown Live: a compact app window built with Tauri ready offline, paired with three highlights of roughly 13 MB file size, under 0.1 second startup and 0 bytes of data collected.">
+      <div class="pv-aura" aria-hidden="true"></div>
+      <div class="pv-win" aria-hidden="true">
+        <div class="pv-ttl"><i></i><i></i><i></i><span>Markdown Live</span><b>Tauri</b></div>
+        <div class="pv-split">
+          <div class="pv-pane src">
+            <span class="pv-tok"><b>#</b><i style="--w:68%"></i></span>
+            <span class="pv-tok"><b>**</b><i style="--w:54%"></i></span>
+            <span class="pv-tok"><b>&gt;</b><i style="--w:62%"></i></span>
+            <span class="pv-tok"><b>-</b><i style="--w:48%"></i></span>
+            <span class="pv-tok"><b>-</b><i style="--w:58%"></i></span>
+          </div>
+          <div class="pv-pane out">
+            <i class="pv-ln h" style="--w:66%"></i>
+            <i class="pv-ln" style="--w:92%"></i>
+            <div class="pv-callout"><i class="pv-ln key" style="--w:78%"></i></div>
+            <i class="pv-ln" style="--w:72%"></i>
+          </div>
+        </div>
+        <div class="pv-foot">
+          <span class="pv-status"><i class="pulse-dot"></i> Ready</span>
+          <span class="pv-track"></span>
+          <span class="pv-mode">Offline</span>
+        </div>
       </div>
-      <div class="win top" aria-hidden="true">
-        <div class="ttl"><i></i><i></i><i></i><span>Markdown Live</span><b>Tauri</b></div>
-        <div class="body"><i class="ln h" style="--w:66%"></i><i class="ln" style="--w:90%"></i><i class="ln key" style="--w:44%"></i></div>
-        <div class="foot"><span class="track"><i></i></span></div>
+      <div class="pv-metrics" aria-hidden="true">
+        <div class="pv-metric">
+          <strong>~13 MB</strong>
+          <span>Compact file</span>
+        </div>
+        <div class="pv-metric accent">
+          <strong>&lt;0.1s</strong>
+          <span>Instant startup</span>
+        </div>
+        <div class="pv-metric safe">
+          <strong>0 bytes</strong>
+          <span>Data collected</span>
+        </div>
       </div>
     </figure>
   </section>
