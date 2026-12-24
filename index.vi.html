@@ -54,7 +54,7 @@
   <a href="#s-hero"  data-label="Mở đầu" class="active"></a>
   <a href="#s-split" data-label="Khám phá app"></a>
   <a href="#s-math"  data-label="Dùng thử &amp; Tính năng"></a>
-  <a href="#s-perf"  data-label="Tốc độ"></a>
+  <a href="#s-perf"  data-label="Gọn nhẹ"></a>
   <a href="#s-play"  data-label="Ảnh &amp; Tải về"></a>
 </nav>
 
@@ -94,7 +94,7 @@
               <button type="button" class="pill" data-compare-set="100">Tối</button>
               <button type="button" class="pill is-active" data-compare-set="50">50 / 50</button>
               <button type="button" class="pill" data-compare-set="0">Sáng</button>
-              <button type="button" class="pill" data-lb-open="workspace">Phóng to ↗</button>
+              <button type="button" class="pill" data-lb-open="workspace">Phóng to ↗&#xFE0E;</button>
             </div>
           </div>
           <div class="compare" data-compare>
@@ -104,7 +104,7 @@
             </div>
             <span class="cmp-badge left" aria-hidden="true">Tối</span>
             <span class="cmp-badge right" aria-hidden="true">Sáng</span>
-            <div class="cmp-line" aria-hidden="true"><span class="cmp-handle">↔</span></div>
+            <div class="cmp-line" aria-hidden="true"><span class="cmp-handle">↔&#xFE0E;</span></div>
             <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh giao diện tối và sáng">
           </div>
         </div>
@@ -113,9 +113,9 @@
 
     <dl class="stats reveal">
       <div><dt>Dung lượng</dt><dd data-count="13" data-prefix="~" data-decimals="0">~13<span>MB</span></dd></div>
-      <div><dt>Mức RAM</dt><dd data-count="5" data-prefix="~" data-decimals="0">~5<span>MB</span></dd></div>
-      <div><dt>Khởi động</dt><dd data-count="0.1" data-prefix="&lt;" data-decimals="1">&lt;0,1<span>s</span></dd></div>
-      <div><dt>Thu thập</dt><dd data-count="0" data-prefix="" data-decimals="0">0<span>byte</span></dd></div>
+      <div><dt>Tổng RAM khi để không</dt><dd data-count="150" data-prefix="~" data-decimals="0">~150<span>MB</span></dd></div>
+      <div><dt>Thời gian mở</dt><dd data-count="0.1" data-prefix="&lt;" data-decimals="1">&lt;0,1<span>s</span></dd></div>
+      <div><dt>Dữ liệu thu thập</dt><dd data-count="0" data-prefix="" data-decimals="0">0<span>byte</span></dd></div>
     </dl>
   </section>
 
@@ -125,13 +125,13 @@
       <p class="eyebrow">01 — Khám phá từng góc app</p>
       <h2>Gõ văn bản, thấy ngay trang hoàn chỉnh.</h2>
       <p>
-        Bạn gõ ở khung bên trái, khung bên phải tự cập nhật ngay khi bạn vừa ngừng tay. Bấm các
-        nút trên ảnh để soi cận cảnh từng khu vực của phần mềm.
+        Bạn gõ ở khung bên trái, khung bên phải tự cập nhật ngay khi bạn vừa ngừng tay. Kéo đường
+        chia ở giữa để nới rộng một bên. Bấm các nút phía trên ảnh để xem cận cảnh từng phần của app.
       </p>
       <ul class="ticks">
-        <li>Mở nhiều file bằng tab, menu Open, Recent, Save, Save As &amp; Export gọn gàng</li>
+        <li>Mở nhiều file cùng lúc bằng tab, mở lại file gần đây, lưu và xuất file</li>
         <li>Ba chế độ xem: chỉ soạn thảo, chia đôi màn hình, hoặc chỉ xem trước</li>
-        <li>Cuộn đồng bộ hai khung và bộ đếm ký tự trực tiếp ở thanh dưới</li>
+        <li>Hai khung cuộn cùng nhau, thanh dưới đếm số ký tự, từ và dòng</li>
       </ul>
       <h3 class="sub">Dùng vào việc gì</h3>
       <div class="cards">
@@ -141,11 +141,11 @@
         </article>
         <article class="card">
           <h3>Tài liệu &amp; README</h3>
-          <p>Viết tài liệu kỹ thuật, hướng dẫn kèm đoạn code tô màu cú pháp, xem trước ngay khi gõ.</p>
+          <p>Viết hướng dẫn phần mềm có đoạn code được tô màu, xem thành phẩm ngay khi gõ.</p>
         </article>
         <article class="card">
           <h3>Ghi chú &amp; blog</h3>
-          <p>Soạn offline, lưu thành file .md hoặc xuất sang HTML để đăng ở bất cứ đâu.</p>
+          <p>Viết không cần mạng, rồi lưu thành file Markdown (.md) hoặc xuất trang web (.html) để đăng lên mạng.</p>
         </article>
       </div>
     </div>
@@ -156,11 +156,11 @@
         <button type="button" role="tab" aria-selected="true" class="active" data-tour-tab="full"
           data-caption="Toàn cảnh hai khung. Bạn có thể kéo thanh chia ở giữa bất cứ lúc nào để nới rộng khung mình cần.">Toàn cảnh</button>
         <button type="button" role="tab" aria-selected="false" data-tour-tab="toolbar"
-          data-caption="Tab file (TestMarkdown.MD, Untitled 1), menu lưu/xuất file và thanh công cụ định dạng. Cứ bấm là dùng, không cần thuộc cú pháp.">Thanh công cụ</button>
+          data-caption="Tab file (TestMarkdown.MD, Untitled 1), menu lưu/xuất file và thanh công cụ định dạng. Cứ bấm là dùng, không cần nhớ ký hiệu.">Thanh công cụ</button>
         <button type="button" role="tab" aria-selected="false" data-tour-tab="editor"
-          data-caption="Tự tô màu cú pháp ngay khi gõ: tiêu đề, chữ đậm/nghiêng, code, ký tự thoát màu cam/đỏ và dòng/cột ở đáy màn hình.">Khung soạn thảo</button>
+          data-caption="Tiêu đề, chữ đậm, chữ nghiêng và code được tô màu riêng ngay khi gõ. Thanh dưới cho biết con trỏ đang ở dòng, cột nào.">Khung soạn thảo</button>
         <button type="button" role="tab" aria-selected="false" data-tour-tab="preview"
-          data-caption="Trang xem trước rõ nét: H1–H6, danh sách, ô code gọn đẹp, ký tự đã xử lý và bộ đếm 7315 chars.">Xem trước</button>
+          data-caption="Trang thành phẩm: sáu cấp tiêu đề, danh sách và code, các ký hiệu đã biến thành định dạng thật.">Xem trước</button>
       </div>
       <div class="tour-viewport">
         <img class="tour-img shot-dark" src="./images/dark-mode.webp" width="1592" height="902" decoding="async"
@@ -171,7 +171,7 @@
       </div>
       <div class="tour-foot">
         <figcaption class="tour-caption">Toàn cảnh hai khung. Bạn có thể kéo thanh chia ở giữa bất cứ lúc nào để nới rộng khung mình cần.</figcaption>
-        <button type="button" class="pill" data-lb-open="workspace">Zoom ↗</button>
+        <button type="button" class="pill" data-lb-open="workspace">Zoom ↗&#xFE0E;</button>
       </div>
     </figure>
   </section>
@@ -180,9 +180,9 @@
   <section id="s-math" class="sec math" data-align="left">
     <div class="panel reveal">
       <p class="eyebrow">02 — Dùng thử &amp; tính năng</p>
-      <h2>Mọi thứ gói gọn trong một tài liệu.</h2>
+      <h2>Chữ, công thức, sơ đồ và code trong cùng một file.</h2>
       <p>
-        Công thức, sơ đồ và khung lưu ý nằm thẳng trong văn bản. Hãy bấm thử các nút mẫu bên dưới
+        Bạn gõ công thức, sơ đồ và khung lưu ý ngay trong văn bản. Hãy bấm thử các nút mẫu bên dưới
         hoặc tự gõ vào khung bên trái để xem Markdown dễ dùng đến mức nào.
       </p>
 
@@ -209,7 +209,7 @@
         <article class="card">
           <h3>Công thức LaTeX</h3>
           <p class="eq">$E = mc^2$ <span class="eq-r">và cả công thức trên dòng riêng</span></p>
-          <p>Công thức trong dòng hoặc đứng riêng một khối, dàn trang bằng KaTeX.</p>
+          <p>Đặt công thức ngay trong câu hoặc trên một dòng riêng, viết theo kiểu LaTeX.</p>
         </article>
         <article class="card">
           <h3>Sơ đồ Mermaid</h3>
@@ -217,13 +217,13 @@
           <p>Vẽ sơ đồ từ vài dòng chữ, không cần phần mềm vẽ riêng.</p>
         </article>
         <article class="card">
-          <h3>Khung lưu ý GFM</h3>
+          <h3>Khung ghi chú, cảnh báo</h3>
           <p class="eq"><span class="tag-note">NOTE</span> <span class="tag-tip">TIP</span> <span class="tag-warn">WARNING</span></p>
-          <p>Các khung lưu ý giống GitHub, gồm cả IMPORTANT và CAUTION.</p>
+          <p>Các khung nổi bật theo kiểu GitHub, gồm cả IMPORTANT và CAUTION.</p>
         </article>
         <article class="card">
-          <h3>Code tô màu cú pháp</h3>
-          <p>Ghi tên ngôn ngữ ở đầu khối code (ví dụ <code>```js</code>) là code được tô màu đúng cú pháp.</p>
+          <h3>Tô màu code</h3>
+          <p>Ghi tên ngôn ngữ lập trình ở đầu khối code (ví dụ <code>```js</code>) là code được tô màu theo ngôn ngữ đó.</p>
         </article>
       </div>
 
@@ -231,19 +231,19 @@
       <div class="cards">
         <article class="card">
           <h3>Thanh định dạng</h3>
-          <p>Hoàn tác/làm lại, tiêu đề, danh sách, đậm, nghiêng, gạch ngang, liên kết, bảng, code, công thức và sơ đồ.</p>
+          <p>Hoàn tác/làm lại, tiêu đề, danh sách, đậm, nghiêng, gạch ngang, liên kết, bảng, code, công thức và sơ đồ. Bôi đen chữ rồi bấm nút, hoặc bấm nút trước rồi gõ.</p>
         </article>
         <article class="card">
           <h3>Bảng &amp; liên kết</h3>
-          <p>Rê chuột trên lưới 5×5 để tạo bảng, hoặc chọn kích thước tùy ý. Hộp thoại riêng cho chữ hiển thị và đường dẫn.</p>
+          <p>Chọn cỡ bảng trên lưới 5×5, hoặc nhập cỡ lớn hơn. Khi chèn liên kết, bạn điền chữ hiển thị và địa chỉ web vào một cửa sổ nhỏ.</p>
         </article>
         <article class="card">
           <h3>Phím tắt</h3>
-          <p>Ctrl+B, I, E, K, D, Tab để thụt lề, tự nối tiếp danh sách và tự đóng cặp ngoặc, dấu nháy.</p>
+          <p>Ctrl+B in đậm, Ctrl+I in nghiêng, Ctrl+K chèn liên kết, Ctrl+F tìm và thay thế. Nhấn Enter là danh sách tự nối tiếp.</p>
         </article>
         <article class="card">
-          <h3>Tô màu cú pháp ngay khi gõ</h3>
-          <p>Khung soạn thảo tự tô màu Markdown và ký tự thoát ngay khi gõ, kèm bộ đếm ký tự trực tiếp.</p>
+          <h3>Tô màu ngay khi gõ</h3>
+          <p>Các ký hiệu định dạng được tô màu để dễ nhận ra, số ký tự cập nhật trong lúc bạn viết.</p>
         </article>
       </div>
 
@@ -251,19 +251,19 @@
       <div class="cards">
         <article class="card">
           <h3>Word</h3>
-          <p>Xuất .docx hoặc .doc. Bản .docx giữ kiểu tiêu đề, bảng, danh sách và công thức vẫn sửa được trong Word. Sơ đồ Mermaid thành hình ảnh.</p>
+          <p>Xuất .docx hoặc .doc. File .docx giữ tiêu đề, bảng, danh sách, và công thức vẫn sửa được trong Word. Sơ đồ chuyển thành hình ảnh.</p>
         </article>
         <article class="card">
           <h3>PDF</h3>
-          <p>In ra PDF qua hộp thoại in, chữ là vector thật nên bôi đen, tìm kiếm và copy được. Bật <b>Background graphics</b> để giữ màu nền.</p>
+          <p>Chọn <b>Export</b>, rồi <b>Print</b> và lưu thành PDF. Chữ sắc nét, bôi đen, tìm kiếm và sao chép được. Bật <b>Background graphics</b> để giữ màu nền.</p>
         </article>
         <article class="card">
           <h3>HTML</h3>
-          <p>Một file duy nhất, tự chứa đủ mọi thứ, mở được bằng mọi trình duyệt hoặc đăng thẳng lên website.</p>
+          <p>Một file trang web duy nhất, mở bằng trình duyệt. Bạn cũng có thể tải nó lên website.</p>
         </article>
         <article class="card">
           <h3>File .md gốc</h3>
-          <p>Không cần xuất: <b>Save</b> ghi thẳng văn bản Markdown của bạn ra file, dùng ngay với Git, blog hay web tĩnh.</p>
+          <p>Không cần xuất: <b>Save</b> ghi thẳng văn bản Markdown của bạn ra file, dùng ngay để đăng blog hoặc lưu trong Git.</p>
         </article>
       </div>
     </div>
@@ -272,12 +272,16 @@
   <!-- ───────────────────── 4 · RUST / PERFORMANCE ────────────────── -->
   <section id="s-perf" class="sec perf" data-align="right">
     <div class="panel reveal">
-      <p class="eyebrow">03 — Nhẹ, không làm phiền</p>
-      <h2>Mở lên trong chớp mắt, và không gửi tài liệu của bạn đi đâu cả.</h2>
+      <p class="eyebrow">03 — Gọn nhẹ và riêng tư</p>
+      <h2>File tải về nhỏ, tài liệu nằm trên máy của bạn.</h2>
       <p>
-        Phần mềm mở lên chưa tới 0,1 giây và lúc nghỉ chỉ tốn khoảng 5 MB RAM. Bạn không cần tài
-        khoản, app không theo dõi và không tải tài liệu lên đâu cả. Nhờ Tauri v2, app dùng luôn
-        WebView có sẵn của Windows thay vì đóng gói kèm một trình duyệt riêng.
+        Markdown Live là một file khoảng 13 MB, tải về là chạy, không cần cài đặt. File nhỏ vì app
+        hiển thị trang bằng Microsoft Edge WebView2, một thành phần có sẵn trên Windows 11 và hầu
+        hết máy Windows 10, thay vì đóng gói kèm một trình duyệt riêng.
+      </p>
+      <p>
+        Khi mở mà chưa làm gì, app dùng khoảng 150 MB RAM: khoảng 5 MB cho phần lõi của app, còn
+        lại là của WebView2. Con số này có thể khác tùy máy và tài liệu bạn đang mở.
       </p>
       <div class="meter">
         <div class="meter-row">
@@ -290,12 +294,12 @@
           <span class="meter-bar"><i style="--v:100%"></i></span>
           <span class="meter-val">~150 MB</span>
         </div>
-        <p class="meter-note">Dung lượng file tải về. Markdown Live là một file portable duy nhất; app Electron thường phải kèm thêm cả bản Chromium riêng.</p>
+        <p class="meter-note">Biểu đồ so sánh dung lượng tải về, không phải RAM. App làm bằng Electron (một bộ công cụ làm app khác) phải kèm cả một trình duyệt bên trong.</p>
       </div>
       <ul class="ticks tight">
-        <li>Giấy phép MIT: miễn phí, mã nguồn mở, bạn đọc được từng dòng code</li>
-        <li>Không cần tài khoản, không thu thập dữ liệu, tài liệu nằm nguyên trên máy bạn</li>
-        <li>Không cần mạng, nên dùng được cả trên máy bay</li>
+        <li>Viết, xem trước và xuất file được khi không có mạng</li>
+        <li>Không cần tài khoản, không quảng cáo, không theo dõi cách bạn dùng</li>
+        <li>Miễn phí, mã nguồn mở (giấy phép MIT), ai cũng xem được mã nguồn</li>
       </ul>
     </div>
 
@@ -318,48 +322,48 @@
   <section id="s-play" class="sec play" data-align="center">
     <div class="play-head reveal">
       <p class="eyebrow">04 — Ảnh thực tế &amp; tải phần mềm</p>
-      <h2>Xem cận cảnh từng góc giao diện.</h2>
+      <h2>Xem app trông như thế nào.</h2>
       <p class="play-sub">Bấm vào bất kỳ ảnh nào để mở toàn màn hình và phóng to xem chi tiết.</p>
     </div>
 
     <div class="gallery reveal">
       <button type="button" class="g-card" data-lb-index="0"
         data-lb-alt="Toàn cảnh không gian làm việc Markdown Live chế độ tối"
-        data-lb-caption="Toàn cảnh không gian làm việc ở chế độ tối dịu mắt khi viết ban đêm, gồm nhiều tab, thanh công cụ, khung soạn thảo tô màu cú pháp và khung xem trước. App tự theo giao diện sáng/tối của hệ thống hoặc cho phép đổi tay. Bấm vào ảnh để phóng to.">
+        data-lb-caption="Toàn cảnh không gian làm việc ở chế độ tối dịu mắt khi viết ban đêm, gồm nhiều tab, thanh công cụ, khung soạn thảo bên trái và trang thành phẩm bên phải. App tự theo giao diện sáng/tối của hệ thống hoặc cho phép đổi tay. Bấm vào ảnh để phóng to.">
         <span class="g-frame">
           <img class="crop-none" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Toàn cảnh chế độ tối</b>
-          <span>Chia đôi soạn thảo &amp; xem trước, tô màu cú pháp rõ ràng</span>
+          <span>Soạn thảo và xem trước cạnh nhau, chữ được tô màu, có tab</span>
         </span>
       </button>
 
       <button type="button" class="g-card" data-lb-index="1"
         data-lb-alt="Toàn cảnh Markdown Live chế độ sáng"
-        data-lb-caption="Chế độ sáng tương phản rõ như trang giấy, dễ đọc vào ban ngày.">
+        data-lb-caption="Chế độ sáng có chữ tối trên nền trắng, dễ đọc trong phòng nhiều ánh sáng.">
         <span class="g-frame">
           <img class="crop-none" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Toàn cảnh chế độ sáng</b>
-          <span>Giao diện sáng gọn gàng, sạch sẽ khi làm việc văn phòng</span>
+          <span>Cùng bố cục với màu sáng, hợp làm việc ban ngày</span>
         </span>
       </button>
 
       <button type="button" class="g-card" data-lb-index="2"
         data-lb-alt="Công thức toán LaTeX và KaTeX hiển thị trực tiếp"
-        data-lb-caption="Công thức LaTeX / KaTeX trong dòng, hệ phương trình nhiều dòng và ma trận đều hiển thị sắc nét ngay khi bạn viết.">
+        data-lb-caption="Công thức trong câu, hệ phương trình nhiều dòng và ma trận hiển thị giống trong sách giáo khoa.">
         <span class="g-frame">
           <img class="crop-none shot-dark" src="./images/math-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <img class="crop-none shot-light" src="./images/math-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
-          <b>Công thức Toán LaTeX / KaTeX</b>
-          <span>Công thức trong dòng, hệ phương trình &amp; ma trận tức thì</span>
+          <b>Công thức toán</b>
+          <span>Công thức trong câu, hệ phương trình và ma trận</span>
         </span>
       </button>
 
@@ -369,10 +373,10 @@
         <span class="g-frame">
           <img class="crop-none shot-dark" src="./images/mermaid-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <img class="crop-none shot-light" src="./images/mermaid-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
-          <b>Sơ đồ trực quan Mermaid</b>
+          <b>Sơ đồ Mermaid</b>
           <span>Vẽ flowchart &amp; biểu đồ tuần tự ngay từ dòng chữ</span>
         </span>
       </button>
@@ -383,11 +387,11 @@
         <span class="g-frame">
           <img class="crop-none shot-dark" src="./images/code-alerts-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <img class="crop-none shot-light" src="./images/code-alerts-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
-          <b>Tô màu Code &amp; Hộp lưu ý</b>
-          <span>Code JS/Python tô màu tự động kèm khung Tip &amp; Important</span>
+          <b>Tô màu code và hộp lưu ý</b>
+          <span>Code JavaScript, Python kèm khung Tip và Important</span>
         </span>
       </button>
 
@@ -397,7 +401,7 @@
         <span class="g-frame">
           <img class="crop-toolbar shot-dark" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
           <img class="crop-toolbar shot-light" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Cận cảnh: Tab &amp; Thanh công cụ</b>
@@ -407,14 +411,14 @@
 
       <button type="button" class="g-card" data-lb-index="6"
         data-lb-alt="File PDF 10 trang xuất từ Markdown Live"
-        data-lb-caption="Bản PDF 10 trang với chữ vector sắc nét, bôi đen và copy được, giữ trọn công thức và sơ đồ.">
+        data-lb-caption="Bản PDF 10 trang với chữ sắc nét, bôi đen và sao chép được, giữ trọn công thức và sơ đồ.">
         <span class="g-frame">
           <img class="crop-none" src="./images/export-pdf.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Thành phẩm xuất PDF</b>
-          <span>Chữ vector sắc nét 10 trang, bôi đen &amp; tìm kiếm bình thường</span>
+          <span>Chữ sắc nét, bôi đen, tìm kiếm và sao chép được</span>
         </span>
       </button>
 
@@ -423,11 +427,11 @@
         data-lb-caption="Bản Word (.docx) giữ nguyên cấp tiêu đề (Heading 1–6), danh sách và định dạng để bạn chỉnh sửa tiếp.">
         <span class="g-frame">
           <img class="crop-none" src="./images/export-word.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Phóng to ↗</span>
+          <span class="g-zoom">Phóng to ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Thành phẩm xuất Word (.docx)</b>
-          <span>Giữ nguyên kiểu tiêu đề &amp; bố cục để chỉnh sửa trực tiếp</span>
+          <span>Giữ tiêu đề, bảng và danh sách, chỉnh sửa tiếp được</span>
         </span>
       </button>
     </div>
@@ -438,7 +442,7 @@
         <ol class="steps">
           <li><b>Tải file về.</b> Vào <a href="https://github.com/UyTran0610/markdown-live-app/releases/latest">trang Releases</a>, chọn file <b>Markdown-Live-Portable.exe</b> (khoảng 13 MB).</li>
           <li><b>Mở lên dùng.</b> Nhấp đúp là chạy, không cần cài đặt: để file ở thư mục nào cũng được. Cần Windows 10 hoặc 11 bản 64-bit.</li>
-          <li><b>Nếu Windows hiện cảnh báo</b> ở lần mở đầu tiên, bấm <b>More info</b> rồi <b>Run anyway</b>. Đây là cảnh báo thường gặp với phần mềm chưa mua chứng chỉ ký số.</li>
+          <li><b>Nếu Windows hiện cảnh báo</b> ở lần mở đầu tiên, bấm <b>More info</b> rồi <b>Run anyway</b>. Windows hiện cảnh báo này với phần mềm mà tác giả chưa trả phí để có chữ ký số.</li>
         </ol>
       </div>
 
@@ -451,7 +455,7 @@
           </details>
           <details>
             <summary>Có thật sự miễn phí không?</summary>
-            <p>Có. Miễn phí và mã nguồn mở theo giấy phép MIT: không cần tài khoản, không dùng thử, không quảng cáo, không thu thập dữ liệu.</p>
+            <p>Có. Miễn phí và mã nguồn mở theo giấy phép MIT: không cần tài khoản, không giới hạn thời gian dùng, không quảng cáo, không thu thập dữ liệu.</p>
           </details>
           <details>
             <summary>Có cần kết nối internet không?</summary>
@@ -463,7 +467,7 @@
           </details>
           <details>
             <summary>Windows báo “Windows protected your PC”</summary>
-            <p>Điều bình thường với dự án mã nguồn mở chưa ký số. Bấm <b>More info</b> rồi <b>Run anyway</b>.</p>
+            <p>Đây là điều bình thường với phần mềm chưa có chữ ký số trả phí như app này. Bấm <b>More info</b> rồi <b>Run anyway</b>.</p>
           </details>
           <details>
             <summary>Nhấp đúp mà phần mềm không mở</summary>
@@ -471,7 +475,7 @@
           </details>
           <details>
             <summary>Tôi có mở được file Markdown có sẵn không?</summary>
-            <p>Được. App mở được .md, .markdown, .mdown, .mkd, .mdx, .rmd, .qmd, .txt, .text và file không có đuôi. Khi lưu, kiểu xuống dòng được giữ nguyên và file được ghi bằng UTF-8.</p>
+            <p>Được. App mở được .md, .markdown, .mdown, .mkd, .mdx, .rmd, .qmd, .txt, .text và file không có đuôi. Với file không có đuôi, hãy kéo thả vào cửa sổ app. Khi lưu, cách xuống dòng được giữ nguyên và chữ được lưu theo chuẩn UTF-8.</p>
           </details>
           <details>
             <summary>Nội dung tôi viết có được lưu lại không?</summary>

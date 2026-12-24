@@ -54,7 +54,7 @@
   <a href="#s-hero"  data-label="Intro" class="active"></a>
   <a href="#s-split" data-label="App Tour"></a>
   <a href="#s-math"  data-label="Features"></a>
-  <a href="#s-perf"  data-label="Speed"></a>
+  <a href="#s-perf"  data-label="Lightweight"></a>
   <a href="#s-play"  data-label="Gallery &amp; Download"></a>
 </nav>
 
@@ -93,7 +93,7 @@
               <button type="button" class="pill" data-compare-set="100">Dark</button>
               <button type="button" class="pill is-active" data-compare-set="50">50 / 50</button>
               <button type="button" class="pill" data-compare-set="0">Light</button>
-              <button type="button" class="pill" data-lb-open="workspace">Expand ↗</button>
+              <button type="button" class="pill" data-lb-open="workspace">Expand ↗&#xFE0E;</button>
             </div>
           </div>
           <div class="compare" data-compare>
@@ -103,7 +103,7 @@
             </div>
             <span class="cmp-badge left" aria-hidden="true">Dark</span>
             <span class="cmp-badge right" aria-hidden="true">Light</span>
-            <div class="cmp-line" aria-hidden="true"><span class="cmp-handle">↔</span></div>
+            <div class="cmp-line" aria-hidden="true"><span class="cmp-handle">↔&#xFE0E;</span></div>
             <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare Dark mode and Light mode screenshots">
           </div>
         </div>
@@ -112,9 +112,9 @@
 
     <dl class="stats reveal">
       <div><dt>Size</dt><dd data-count="13" data-prefix="~" data-decimals="0">~13<span>MB</span></dd></div>
-      <div><dt>Idle memory</dt><dd data-count="5" data-prefix="~" data-decimals="0">~5<span>MB</span></dd></div>
-      <div><dt>Launch</dt><dd data-count="0.1" data-prefix="&lt;" data-decimals="1">&lt;0.1<span>s</span></dd></div>
-      <div><dt>Collected</dt><dd data-count="0" data-prefix="" data-decimals="0">0<span>bytes</span></dd></div>
+      <div><dt>Total RAM when idle</dt><dd data-count="150" data-prefix="~" data-decimals="0">~150<span>MB</span></dd></div>
+      <div><dt>Startup time</dt><dd data-count="0.1" data-prefix="&lt;" data-decimals="1">&lt;0.1<span>s</span></dd></div>
+      <div><dt>Data collected</dt><dd data-count="0" data-prefix="" data-decimals="0">0<span>bytes</span></dd></div>
     </dl>
   </section>
 
@@ -122,16 +122,16 @@
   <section id="s-split" class="sec split" data-align="corner">
     <div class="panel reveal">
       <p class="eyebrow">01 — Interactive app tour</p>
-      <h2>Your text, and the page it becomes.</h2>
+      <h2>Type your text, see the finished page beside it.</h2>
       <p>
-        Type on the left, and the page on the right catches up as soon as you pause. Drag the
-        centre divider to give either side more room. The tabs on the screenshot zoom straight
-        into each part of the real app.
+        Type on the left, and the page on the right updates shortly after you stop typing. Drag the
+        line between them to give either side more room. Use the buttons above the screenshot to
+        zoom in on each part of the app.
       </p>
       <ul class="ticks">
-        <li>Multiple file tabs, quick Open, Recent, Save, Save As &amp; Export menu</li>
+        <li>Open several files at once in tabs, reopen recent files, save, and export</li>
         <li>Three views: editor only, side by side, or preview only</li>
-        <li>Synced scrolling and live character count in the status bar</li>
+        <li>Both sides scroll together, and the bottom bar counts characters, words and lines</li>
       </ul>
       <h3 class="sub">What it is for</h3>
       <div class="cards">
@@ -141,26 +141,26 @@
         </article>
         <article class="card">
           <h3>Docs &amp; READMEs</h3>
-          <p>Specs and documentation with highlighted code, previewed while you type.</p>
+          <p>Write software guides with coloured code and check how they look as you type.</p>
         </article>
         <article class="card">
           <h3>Notes &amp; blog posts</h3>
-          <p>Draft offline, save as .md or export to HTML, and publish it anywhere.</p>
+          <p>Write without internet, then save as a Markdown file (.md) or export a web page (.html) to post online.</p>
         </article>
       </div>
     </div>
 
     <!-- Real screenshot zoom explorer -->
     <figure class="tour reveal" data-tour>
-      <div class="tour-tabs" role="tablist" aria-label="Zoom into app features">
+      <div class="tour-tabs" role="tablist" aria-label="Zoom in on parts of the app">
         <button type="button" role="tab" aria-selected="true" class="active" data-tour-tab="full"
           data-caption="The full split view. Drag the divider between editor and preview whenever you like.">Full App</button>
         <button type="button" role="tab" aria-selected="false" data-tour-tab="toolbar"
-          data-caption="File tabs (TestMarkdown.MD, Untitled 1), menu bar and a one-click formatting toolbar, so there is no syntax to memorize.">Toolbar &amp; Tabs</button>
+          data-caption="File tabs (TestMarkdown.MD, Untitled 1), menu bar and a one-click formatting toolbar, so there are no symbols to memorize.">Toolbar &amp; Tabs</button>
         <button type="button" role="tab" aria-selected="false" data-tour-tab="editor"
-          data-caption="Live syntax colours: headings, bold/italic, inline code, amber escape characters, and Ln/Col status bar.">Source Editor</button>
+          data-caption="Headings, bold, italic and code get their own colours as you type. The bottom bar shows the line and column of your cursor.">Source Editor</button>
         <button type="button" role="tab" aria-selected="false" data-tour-tab="preview"
-          data-caption="Clean rendered page with H1–H6, lists, code pills, escape text, and live 7315 chars counter.">Live Preview</button>
+          data-caption="The finished page: six heading levels, lists and code, with the symbols turned into real formatting.">Live Preview</button>
       </div>
       <div class="tour-viewport">
         <img class="tour-img shot-dark" src="./images/dark-mode.webp" width="1592" height="902" decoding="async"
@@ -171,7 +171,7 @@
       </div>
       <div class="tour-foot">
         <figcaption class="tour-caption">The full split view. Drag the divider between editor and preview whenever you like.</figcaption>
-        <button type="button" class="pill" data-lb-open="workspace">Zoom ↗</button>
+        <button type="button" class="pill" data-lb-open="workspace">Zoom ↗&#xFE0E;</button>
       </div>
     </figure>
   </section>
@@ -180,9 +180,9 @@
   <section id="s-math" class="sec math" data-align="left">
     <div class="panel reveal">
       <p class="eyebrow">02 — Try it &amp; features</p>
-      <h2>Everything lands in one document.</h2>
+      <h2>Text, formulas, diagrams and code in one file.</h2>
       <p>
-        Equations, diagrams and callout boxes live right inside your text. Click a sample button
+        You type formulas, diagrams and note boxes directly into your text. Click a sample button
         below, or edit the left box yourself, to see how simple Markdown is.
       </p>
 
@@ -208,8 +208,8 @@
       <div class="cards">
         <article class="card">
           <h3>LaTeX maths</h3>
-          <p class="eq">$E = mc^2$ <span class="eq-r">and display blocks</span></p>
-          <p>Inline and block equations, typeset by KaTeX.</p>
+          <p class="eq">$E = mc^2$ <span class="eq-r">and on separate lines</span></p>
+          <p>Put a formula inside a sentence or on its own line, using LaTeX notation.</p>
         </article>
         <article class="card">
           <h3>Mermaid diagrams</h3>
@@ -217,13 +217,13 @@
           <p>Draw diagrams from a few lines of text, no drawing tool needed.</p>
         </article>
         <article class="card">
-          <h3>GFM alerts</h3>
+          <h3>Note and warning boxes</h3>
           <p class="eq"><span class="tag-note">NOTE</span> <span class="tag-tip">TIP</span> <span class="tag-warn">WARNING</span></p>
-          <p>The same callout boxes GitHub uses, including IMPORTANT and CAUTION.</p>
+          <p>Highlighted boxes in the same style as GitHub, including IMPORTANT and CAUTION.</p>
         </article>
         <article class="card">
           <h3>Code highlighting</h3>
-          <p>Name the language at the top of a code block (such as <code>```js</code>) and its syntax is coloured for you.</p>
+          <p>Name the programming language at the top of a code block (such as <code>```js</code>) and the code is coloured for you.</p>
         </article>
       </div>
 
@@ -231,19 +231,19 @@
       <div class="cards">
         <article class="card">
           <h3>Formatting toolbar</h3>
-          <p>Undo/redo, headings, lists, bold, italic, strikethrough, links, tables, code, math and diagrams. Select text and click.</p>
+          <p>Undo/redo, headings, lists, bold, italic, strikethrough, links, tables, code, maths and diagrams. Select text and click a button, or click first and then type.</p>
         </article>
         <article class="card">
           <h3>Tables &amp; links</h3>
-          <p>Hover a 5×5 grid to build a table, or pick a custom size. A dialog handles link text and URL.</p>
+          <p>Pick the table size on a 5×5 grid, or enter a larger size. To add a link, type its text and web address in a small window.</p>
         </article>
         <article class="card">
           <h3>Keyboard shortcuts</h3>
-          <p>Ctrl+B, I, E, K and D, Tab to indent, auto-continued lists and auto-paired brackets and quotes.</p>
+          <p>Ctrl+B for bold, Ctrl+I for italic, Ctrl+K for a link, Ctrl+F to find and replace. Lists continue when you press Enter.</p>
         </article>
         <article class="card">
-          <h3>Live syntax colours</h3>
-          <p>The editor highlights your Markdown and escape characters as you type, with a live character count.</p>
+          <h3>Colours as you type</h3>
+          <p>Formatting symbols are coloured in the editor so they are easy to spot, and the character count updates as you write.</p>
         </article>
       </div>
 
@@ -251,19 +251,19 @@
       <div class="cards">
         <article class="card">
           <h3>Word</h3>
-          <p>Export to .docx or .doc. The .docx keeps heading styles, tables, lists and editable equations. Mermaid diagrams become images.</p>
+          <p>Export to .docx or .doc. A .docx file keeps headings, tables and lists, and you can still edit the formulas in Word. Diagrams become pictures.</p>
         </article>
         <article class="card">
           <h3>PDF</h3>
-          <p>Printed through the system dialog as real vector text you can select, search and copy. Turn on <b>Background graphics</b> to keep the colours.</p>
+          <p>Choose <b>Export</b>, then <b>Print</b>, and save as PDF. The text stays sharp and can be selected, searched and copied. Turn on <b>Background graphics</b> to keep the colours.</p>
         </article>
         <article class="card">
           <h3>HTML</h3>
-          <p>One self-contained file for any browser, or for a website to publish.</p>
+          <p>A single web page file that opens in a browser. You can also upload it to a website.</p>
         </article>
         <article class="card">
           <h3>Plain .md</h3>
-          <p>No export needed: <b>Save</b> writes your Markdown straight to a file, ready for Git, a blog or a static site.</p>
+          <p>No export needed: <b>Save</b> writes your Markdown straight to a file, ready to post on a blog or keep in Git.</p>
         </article>
       </div>
     </div>
@@ -272,12 +272,16 @@
   <!-- ───────────────────── 4 · RUST / PERFORMANCE ────────────────── -->
   <section id="s-perf" class="sec perf" data-align="right">
     <div class="panel reveal">
-      <p class="eyebrow">03 — Why it stays out of your way</p>
-      <h2>It opens before you notice, and it never phones home.</h2>
+      <p class="eyebrow">03 — Lightweight and private</p>
+      <h2>A small download, and your documents stay on your computer.</h2>
       <p>
-        It starts in under a tenth of a second and idles at about 5 MB of memory. There is no
-        account and no analytics, and your documents are never uploaded. Thanks to Tauri v2, it
-        uses the WebView that already ships with Windows instead of bundling a second browser.
+        Markdown Live is a file of about 13 MB that runs without installation. It stays small
+        because it displays pages using Microsoft Edge WebView2, a component already present on
+        Windows 11 and most Windows 10 computers, instead of packing its own web browser.
+      </p>
+      <p>
+        When open and idle, it uses about 150 MB of RAM: around 5 MB for the app itself and the
+        rest for WebView2. The figure can vary with your computer and your documents.
       </p>
       <div class="meter">
         <div class="meter-row">
@@ -290,12 +294,12 @@
           <span class="meter-bar"><i style="--v:100%"></i></span>
           <span class="meter-val">~150 MB</span>
         </div>
-        <p class="meter-note">Download size. Markdown Live is one portable file; a typical Electron app ships a whole extra copy of Chromium.</p>
+        <p class="meter-note">This chart compares download size, not RAM. Apps built with Electron, another app toolkit, include a whole web browser inside.</p>
       </div>
       <ul class="ticks tight">
-        <li>MIT licence: free, open source, and you can read every line of it</li>
-        <li>No account, no telemetry, and your documents stay on your machine</li>
-        <li>No network needed, so it works on a plane</li>
+        <li>Writing, previewing and exporting work without internet</li>
+        <li>No account, no ads and no usage tracking</li>
+        <li>Free and open source (MIT licence), so anyone can read the code</li>
       </ul>
     </div>
 
@@ -318,48 +322,48 @@
   <section id="s-play" class="sec play" data-align="center">
     <div class="play-head reveal">
       <p class="eyebrow">04 — Screenshots &amp; download</p>
-      <h2>See the app up close.</h2>
+      <h2>See what the app looks like.</h2>
       <p class="play-sub">Click any screenshot to open fullscreen and zoom into the details.</p>
     </div>
 
     <div class="gallery reveal">
       <button type="button" class="g-card" data-lb-index="0"
         data-lb-alt="Markdown Live full workspace in Dark mode"
-        data-lb-caption="The full workspace in Dark mode — low-glare for late-night writing, with file tabs, toolbar, a syntax-highlighted Markdown editor and live preview. Follows your system theme, or switch it yourself. Click the image to zoom in.">
+        data-lb-caption="The full workspace in Dark mode, easy on the eyes at night, with file tabs, toolbar, the editor on the left and the finished page on the right. Follows your system theme, or switch it yourself. Click the image to zoom in.">
         <span class="g-frame">
           <img class="crop-none" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Full Workspace in Dark Mode</b>
-          <span>Split editor &amp; live preview, syntax colours, tabs</span>
+          <span>Editor and preview side by side, coloured text, tabs</span>
         </span>
       </button>
 
       <button type="button" class="g-card" data-lb-index="1"
         data-lb-alt="Markdown Live Light mode full workspace"
-        data-lb-caption="Light mode offers crisp, paper-like contrast for bright rooms and daytime editing.">
+        data-lb-caption="Light mode has dark text on a white background, easy to read in a bright room.">
         <span class="g-frame">
           <img class="crop-none" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Full Workspace in Light Mode</b>
-          <span>Crisp daytime layout with matching theme controls</span>
+          <span>The same layout in light colours, for daytime work</span>
         </span>
       </button>
 
       <button type="button" class="g-card" data-lb-index="2"
         data-lb-alt="LaTeX and KaTeX mathematical formulas rendered live"
-        data-lb-caption="Inline equations, multi-line Maxwell's equations and matrices, all typeset with KaTeX.">
+        data-lb-caption="Inline equations, Maxwell's equations over several lines and matrices, shown the way they look in a textbook.">
         <span class="g-frame">
           <img class="crop-none shot-dark" src="./images/math-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <img class="crop-none shot-light" src="./images/math-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
-          <b>LaTeX &amp; KaTeX Maths</b>
-          <span>Inline equations, aligned blocks &amp; matrices rendered live</span>
+          <b>Maths Formulas</b>
+          <span>Formulas in sentences, on separate lines and matrices</span>
         </span>
       </button>
 
@@ -369,10 +373,10 @@
         <span class="g-frame">
           <img class="crop-none shot-dark" src="./images/mermaid-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <img class="crop-none shot-light" src="./images/mermaid-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
-          <b>Mermaid Visual Diagrams</b>
+          <b>Mermaid Diagrams</b>
           <span>Flowcharts &amp; sequence diagrams built straight from text</span>
         </span>
       </button>
@@ -383,11 +387,11 @@
         <span class="g-frame">
           <img class="crop-none shot-dark" src="./images/code-alerts-dark.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
           <img class="crop-none shot-light" src="./images/code-alerts-light.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
-          <b>Code Highlighting &amp; GFM Alerts</b>
-          <span>Coloured JS/Python blocks with Tip &amp; Important callouts</span>
+          <b>Coloured Code &amp; Note Boxes</b>
+          <span>JavaScript and Python code with Tip and Important boxes</span>
         </span>
       </button>
 
@@ -397,7 +401,7 @@
         <span class="g-frame">
           <img class="crop-toolbar shot-dark" src="./images/dark-mode.webp" width="1592" height="902" loading="lazy" alt="">
           <img class="crop-toolbar shot-light" src="./images/light-mode.webp" width="1591" height="905" loading="lazy" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Close-up: Tabs &amp; Toolbar</b>
@@ -407,14 +411,14 @@
 
       <button type="button" class="g-card" data-lb-index="6"
         data-lb-alt="10-page vector PDF exported from Markdown Live"
-        data-lb-caption="A 10-page PDF export with crisp, selectable vector text, keeping headings, alerts, maths and diagrams.">
+        data-lb-caption="A 10-page PDF export with sharp text you can select, keeping headings, alerts, maths and diagrams.">
         <span class="g-frame">
           <img class="crop-none" src="./images/export-pdf.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Exported PDF Output</b>
-          <span>Crisp vector typography with selectable text &amp; page thumbnails</span>
+          <span>Sharp text that you can select, search and copy</span>
         </span>
       </button>
 
@@ -423,11 +427,11 @@
         data-lb-caption="The .docx export opens cleanly in Microsoft Word or LibreOffice Writer, with proper heading styles and lists.">
         <span class="g-frame">
           <img class="crop-none" src="./images/export-word.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
-          <span class="g-zoom">Zoom ↗</span>
+          <span class="g-zoom">Zoom ↗&#xFE0E;</span>
         </span>
         <span class="g-meta">
           <b>Exported Word (.docx) Output</b>
-          <span>Editable document preserving heading levels &amp; formatting</span>
+          <span>An editable document that keeps headings, tables and lists</span>
         </span>
       </button>
     </div>
@@ -438,7 +442,7 @@
         <ol class="steps">
           <li><b>Get the file.</b> On the <a href="https://github.com/UyTran0610/markdown-live-app/releases/latest">Releases page</a>, take <b>Markdown-Live-Portable.exe</b> (about 13 MB).</li>
           <li><b>Run it.</b> Double-click and go. There is nothing to install: leave the file in any folder and it works. Needs Windows 10 or 11, 64-bit.</li>
-          <li><b>If Windows warns you</b> on the first launch, click <b>More info</b> then <b>Run anyway</b>. That is the standard warning for software without a paid signing certificate.</li>
+          <li><b>If Windows warns you</b> on the first launch, click <b>More info</b> then <b>Run anyway</b>. Windows shows this for apps whose developer has not paid for a digital signature.</li>
         </ol>
       </div>
 
@@ -451,7 +455,7 @@
           </details>
           <details>
             <summary>Is it really free?</summary>
-            <p>Yes. It is free and open source under the MIT licence. No account, no trial, no ads, no telemetry. Your documents are never uploaded anywhere.</p>
+            <p>Yes. It is free and open source under the MIT licence. No account, no trial period, no ads, no tracking. Your documents are never uploaded anywhere.</p>
           </details>
           <details>
             <summary>Do I need an internet connection?</summary>
@@ -463,7 +467,7 @@
           </details>
           <details>
             <summary>Windows says “Windows protected your PC”</summary>
-            <p>Expected for unsigned open-source apps. Click <b>More info</b> and then <b>Run anyway</b>.</p>
+            <p>This is normal for apps without a paid digital signature, like this one. Click <b>More info</b> and then <b>Run anyway</b>.</p>
           </details>
           <details>
             <summary>Double-clicking the app does nothing</summary>
@@ -471,7 +475,7 @@
           </details>
           <details>
             <summary>Can I open the Markdown files I already have?</summary>
-            <p>Yes. The app opens .md, .markdown, .mdown, .mkd, .mdx, .rmd, .qmd, .txt, .text and files with no extension. Saving keeps your line endings and writes the file as UTF-8.</p>
+            <p>Yes. The app opens .md, .markdown, .mdown, .mkd, .mdx, .rmd, .qmd, .txt, .text and files with no extension. To open a file with no extension, drag it onto the app window. Saving keeps your line breaks as they were and uses the standard UTF-8 text format.</p>
           </details>
           <details>
             <summary>Is my writing saved?</summary>
