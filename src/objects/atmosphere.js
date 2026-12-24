@@ -28,21 +28,22 @@ function drawChip(cv, text, light) {
   g.arcTo(10, 10, 246, 10, r);
   g.closePath();
 
-  g.fillStyle = light ? 'rgba(255, 255, 255, 0.72)' : 'rgba(22, 27, 34, 0.56)';
+  // Dùng kính xanh mờ ở nền sáng để tránh ô trắng bị ACES làm xám đục
+  g.fillStyle = light ? 'rgba(10, 102, 194, 0.16)' : 'rgba(22, 27, 34, 0.56)';
   g.fill();
-  g.lineWidth = 2.5;
-  g.strokeStyle = light ? 'rgba(10, 102, 194, 0.28)' : 'rgba(56, 139, 253, 0.32)';
+  g.lineWidth = light ? 4 : 2.5;
+  g.strokeStyle = light ? 'rgba(10, 102, 194, 0.72)' : 'rgba(56, 139, 253, 0.32)';
   g.stroke();
 
-  g.fillStyle = light ? '#9a6700' : '#d29922';
+  g.fillStyle = light ? '#c98a0e' : '#d29922';
   g.beginPath();
-  g.arc(38, 36, 5, 0, Math.PI * 2);
+  g.arc(38, 36, light ? 6 : 5, 0, Math.PI * 2);
   g.fill();
 
   g.font = '700 66px ui-monospace, "Cascadia Code", Consolas, monospace';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillStyle = light ? '#0a66c2' : '#79b8ff';
+  g.fillStyle = light ? '#0854a0' : '#79b8ff';
   g.fillText(text, 128, 96);
 }
 
@@ -60,6 +61,7 @@ export function createAtmosphere({ mobile = false, dpr = 1 } = {}) {
       uScroll: { value: 0 },
       uColor:  { value: new THREE.Color(0x388bfd) },
       uAlpha:  { value: 0.14 },
+      uLight:  { value: 0 },
     },
     vertexShader: /* glsl */`
       uniform float uTime, uScroll;
@@ -78,19 +80,23 @@ export function createAtmosphere({ mobile = false, dpr = 1 } = {}) {
     `,
     fragmentShader: /* glsl */`
       uniform vec3 uColor;
-      uniform float uAlpha;
+      uniform float uAlpha, uLight;
       varying vec2 vUv;
       varying float vWave;
       void main() {
         vec2 cell = fract(vUv * vec2(46.0, 32.0)) - 0.5;
-        // chấm mảnh hơn để không tranh sự chú ý với chữ
-        float dotMask = 1.0 - smoothstep(0.035, 0.095, length(cell));
+        // chấm mảnh hơn để không tranh sự chú ý với chữ; nới nhẹ ở nền sáng
+        float dist = length(cell) * (1.0 - 0.16 * uLight);
+        float dotMask = 1.0 - smoothstep(0.035, 0.095, dist);
 
         vec2 edge = vUv - 0.5;
         float radial = 1.0 - smoothstep(0.14, 0.50, length(edge));
         float lift = 0.72 + 0.28 * vWave;
 
         float a = dotMask * radial * uAlpha * lift;
+        // bù nén vùng sáng của ACES trên nền HDR (#fbfdff..#e4ecf8)
+        float aLight = 1.0 - pow(max(1.0 - clamp(a, 0.0, 1.0), 0.0001), 3.4);
+        a = mix(a, aLight, uLight);
         if (a < 0.004) discard;
         gl_FragColor = vec4(uColor, a);
       }
@@ -126,10 +132,11 @@ export function createAtmosphere({ mobile = false, dpr = 1 } = {}) {
       uColorA: { value: new THREE.Color(0x388bfd) },
       uColorB: { value: new THREE.Color(0xd29922) },
       uAlpha:  { value: 0.36 },
+      uLight:  { value: 0 },
     },
     vertexShader: /* glsl */`
       attribute float aSeed;
-      uniform float uTime, uDpr;
+      uniform float uTime, uDpr, uLight;
       varying float vMix;
       varying float vTwinkle;
       void main() {
@@ -137,20 +144,25 @@ export function createAtmosphere({ mobile = false, dpr = 1 } = {}) {
         p.y += sin(uTime * 0.35 + aSeed) * 0.42;
         p.x += cos(uTime * 0.28 + aSeed * 1.4) * 0.28;
         vMix = step(0.8, fract(aSeed * 3.17));
-        vTwinkle = 0.45 + 0.55 * sin(uTime * 1.6 + aSeed * 4.0);
+        vTwinkle = 0.55 + 0.45 * sin(uTime * 1.6 + aSeed * 4.0);
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_PointSize = (2.4 + vMix * 1.8) * uDpr * (6.2 / max(1.5, -mv.z));
+        float sizeScale = 1.0 + 0.42 * uLight;
+        gl_PointSize = (2.4 + vMix * 1.8) * sizeScale * uDpr * (6.2 / max(1.5, -mv.z));
         gl_Position = projectionMatrix * mv;
       }
     `,
     fragmentShader: /* glsl */`
       uniform vec3 uColorA, uColorB;
-      uniform float uAlpha;
+      uniform float uAlpha, uLight;
       varying float vMix;
       varying float vTwinkle;
       void main() {
         float d = length(gl_PointCoord - 0.5);
         float a = (1.0 - smoothstep(0.08, 0.5, d)) * uAlpha * vTwinkle;
+        // hạt vàng cần alpha cao hơn chút trên nền xanh nhạt để khỏi bệt xám
+        float aBase = clamp(a * (1.0 + 0.28 * vMix * uLight), 0.0, 1.0);
+        float aLight = 1.0 - pow(max(1.0 - aBase, 0.0001), 3.8);
+        a = mix(a, aLight, uLight);
         if (a < 0.006) discard;
         vec3 c = mix(uColorA, uColorB, vMix);
         gl_FragColor = vec4(c, a);
@@ -202,9 +214,12 @@ export function createAtmosphere({ mobile = false, dpr = 1 } = {}) {
     setOpacity(v, chipFactor = 1) {
       globalOpacity = v;
       chipScale = chipFactor;
-      gridMat.uniforms.uAlpha.value = (isLight ? 0.14 : 0.15) * v;
-      pMat.uniforms.uAlpha.value = (isLight ? 0.28 : 0.36) * v;
-      const chipOp = (isLight ? 0.48 : 0.40) * v * chipFactor;
+      gridMat.uniforms.uAlpha.value = (isLight ? 0.46 : 0.15) * v;
+      pMat.uniforms.uAlpha.value = (isLight ? 0.44 : 0.36) * v;
+      const vis = Math.min(1, Math.max(0, v * chipFactor));
+      const chipOp = isLight
+        ? 0.88 * (1 - Math.pow(1 - vis, 2.5))
+        : 0.40 * v * chipFactor;
       for (const c of chips) {
         c.mat.opacity = chipOp;
         c.mesh.visible = chipOp > 0.01;
@@ -215,8 +230,11 @@ export function createAtmosphere({ mobile = false, dpr = 1 } = {}) {
       gridMat.uniforms.uColor.value.copy(accent);
       pMat.uniforms.uColorA.value.copy(accent);
       pMat.uniforms.uColorB.value.copy(amber);
+      if (light) pMat.uniforms.uColorB.value.set(0xd49000);
       if (light === isLight) return;
       isLight = light;
+      gridMat.uniforms.uLight.value = light ? 1 : 0;
+      pMat.uniforms.uLight.value = light ? 1 : 0;
       for (const c of chips) {
         drawChip(c.cv, c.spec.t, light);
         c.tex.needsUpdate = true;

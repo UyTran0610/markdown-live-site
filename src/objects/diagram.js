@@ -19,7 +19,7 @@ const EDGES = [
 ];
 const PALETTE = {
   dark:  { card: 'rgba(13,21,34,0.62)', border: 'rgba(56,139,253,0.45)', accent: '#388bfd', fill: 'rgba(56,139,253,.14)', ink: '#e6edf3', tag: '#58a6ff' },
-  light: { card: 'rgba(255,255,255,0.74)', border: 'rgba(10,102,194,0.36)', accent: '#0a66c2', fill: 'rgba(10,102,194,.10)', ink: '#1f2328', tag: '#0a66c2' },
+  light: { card: 'rgba(255,255,255,0.74)', border: 'rgba(10,102,194,0.68)', accent: '#0a66c2', fill: 'rgba(10,102,194,.20)', ink: '#1f2328', tag: '#0a66c2' },
 };
 
 function roundRect(g, x, y, w, h, r) {
@@ -57,7 +57,7 @@ function raster(cv, light) {
   roundRect(g, 16, 16, CW - 32, CH - 32, 30);
   g.fillStyle = P.card;
   g.fill();
-  g.lineWidth = 3;
+  g.lineWidth = light ? 4.5 : 3;
   g.strokeStyle = P.border;
   g.stroke();
 
@@ -129,6 +129,7 @@ export function createDiagram({ width = 3.05, height = 1.85 } = {}) {
       uTime:    { value: 0 },
       uAccent:  { value: new THREE.Color(0x388bfd) },
       uOpacity: { value: 1 },
+      uLight:   { value: 0 },
     },
     vertexShader: /* glsl */`
       varying vec2 vUv;
@@ -139,7 +140,7 @@ export function createDiagram({ width = 3.05, height = 1.85 } = {}) {
     `,
     fragmentShader: /* glsl */`
       uniform sampler2D uMap;
-      uniform float uTime, uOpacity;
+      uniform float uTime, uOpacity, uLight;
       uniform vec3 uAccent;
       varying vec2 vUv;
 
@@ -147,9 +148,16 @@ export function createDiagram({ width = 3.05, height = 1.85 } = {}) {
         vec4 t = texture2D(uMap, vUv);
         if (t.a < 0.004) discard;
 
+        // chỉ nâng phần nền thẻ trắng ở nền sáng, giữ nguyên màu node xanh và chữ tối
+        vec3 c = t.rgb;
+        float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        c *= mix(vec3(1.0), vec3(1.75, 2.0, 2.6), uLight * smoothstep(0.75, 0.96, lum));
+
         float wave = exp(-pow((fract(uTime * 0.24) * 1.4 - 0.2 - vUv.x) * 6.0, 2.0));
-        vec3 c = t.rgb + uAccent * wave * 0.22;
-        gl_FragColor = vec4(c, t.a * uOpacity);
+        c = mix(c + uAccent * wave * 0.22, mix(c, uAccent, wave * 0.42), uLight);
+
+        float op = mix(uOpacity, 1.0 - pow(max(1.0 - clamp(uOpacity, 0.0, 1.0), 0.0001), 2.0), uLight);
+        gl_FragColor = vec4(c, t.a * op);
       }
     `,
   });
@@ -174,6 +182,7 @@ export function createDiagram({ width = 3.05, height = 1.85 } = {}) {
       mat.uniforms.uAccent.value.copy(c);
       if (light === isLight) return;
       isLight = light;
+      mat.uniforms.uLight.value = light ? 1 : 0;
       raster(cv, light);
       tex.needsUpdate = true;
     },

@@ -24,7 +24,7 @@ const quality = {
 
 const THEME = {
   dark:  { bg: 0x0d1117, accent: 0x388bfd, glow: 0x388bfd, fill: 0x1b2c43, amber: 0xd29922, keyI: 2.2, fillI: 1.0, rimI: 1.9, env: 0.85, bloom: 0.42, expo: 1.00, glowI: 0.26, scrimI: 0.78 },
-  light: { bg: 0xe4ecf8, accent: 0x0a66c2, glow: 0xffffff, fill: 0xc7dbff, amber: 0x9a6700, keyI: 3.1, fillI: 1.4, rimI: 1.3, env: 1.7,  bloom: 0.00, expo: 1.18, glowI: 1.00, scrimI: 0.50 },
+  light: { bg: 0xe4ecf8, accent: 0x0a66c2, glow: 0xffffff, fill: 0xc7dbff, amber: 0x9a6700, keyI: 3.1, fillI: 1.4, rimI: 1.3, env: 1.7,  bloom: 0.00, expo: 1.18, glowI: 1.00, scrimI: 0.22 },
 };
 
 const SECTIONS = [...document.querySelectorAll('.sec')];

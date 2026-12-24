@@ -28,10 +28,10 @@ const PROFILE_DARK = [[0, .85], [0.42, .20], [1, 0]];
  */
 const lightStops = (ground) => [
   [0.00, 0xfbfdff],
-  [0.14, 0xf6faff],
-  [0.30, 0xecf3ff],
-  [0.50, 0xe4eefc],
-  [0.78, ground],
+  [0.18, 0xf6faff],
+  [0.36, 0xedf4ff],
+  [0.56, 0xe6effc],
+  [0.80, ground],
   [1.00, ground],
 ];
 
