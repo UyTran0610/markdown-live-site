@@ -110,22 +110,53 @@ const ok = (msg) => { checks++; console.log('  ok  ' + msg); };
   assert.equal(nKeys, nSec(en),
     `KEYS phải có đúng 1 keyframe mỗi section = ${nSec(en)}, đang có ${nKeys}`);
 
-  // số dung lượng phải là MỘT giá trị duy nhất, khớp giữa hero stats, meter và meta
+  // số dung lượng phải là MỘT giá trị duy nhất (hero stats, .meter-facts, meta, pv-metrics);
+  // tổng RAM trong .meter phải khớp hero stats
   const first = (s) => (s.match(/~(\d+)\s*(?:<span>)?\s*MB/) || [])[1];
   for (const [f, h] of [['index.html', en], ['index.vi.html', vi]]) {
-    const meter = h.slice(h.indexOf('class="meter"'));
-    const claim = first(h);
-    assert.equal(claim, first(meter), `${f}: hero stats và meter ghi khác dung lượng`);
-    assert.equal(h.match(/name="description" content="[^"]*?(\d+)\s*MB/)[1], claim,
-      `${f}: meta description ghi dung lượng khác hero stats`);
+    const stats = (h.match(/class="stats[\s\S]*?<\/dl>/) || [])[0] || '';
+    const [claim, ramClaim] = [...stats.matchAll(/data-count="(\d+)"[^>]*>[^<]*<span>MB<\/span>/g)]
+      .map((m) => m[1]);
+    assert.ok(claim && ramClaim, `${f}: thiếu dung lượng hoặc RAM trong hero stats`);
 
-    // tên app trong mock 2 cửa sổ (phần 03) phải trùng label .meter
-    const win = h.match(/class="ttl".*?<span>([^<]+)<\/span>/);
-    assert.ok(win, `${f}: không tìm thấy mock 2 cửa sổ (.ttl) trong s-perf`);
-    assert.ok(meter.includes(win[1]),
-      `${f}: tên app trong mock phần 03 khác label .meter (${win[1]})`);
+    const meterStart = h.indexOf('class="meter"');
+    assert.ok(meterStart !== -1, `${f}: không tìm thấy .meter`);
+    const meterSlice = h.slice(meterStart);
+
+    const factsStart = meterSlice.indexOf('class="meter-facts"');
+    assert.ok(factsStart !== -1, `${f}: không tìm thấy .meter-facts`);
+    const meterRows = meterSlice.slice(0, factsStart);
+    const meterFacts = meterSlice.slice(factsStart, meterSlice.indexOf('</div>', factsStart));
+
+    // dung lượng tải về nằm ở .meter-facts (~13 MB), không phải dòng RAM lõi app (~5 MB)
+    assert.equal(claim, first(meterFacts), `${f}: hero stats và .meter-facts ghi khác dung lượng`);
+    const metaSize = (h.match(/name="description" content="[^"]*?(\d+)\s*MB/) || [])[1];
+    assert.equal(metaSize, claim, `${f}: meta description ghi dung lượng khác hero stats`);
+
+    // cộng tổng RAM từ các dòng .meter-val trước .meter-facts
+    // (dùng class="meter-val" để tránh bắt nhầm "~150 MB" trong .meter-title tiếng Việt)
+    const ramParts = [...meterRows.matchAll(/class="meter-val"[^>]*>~?(\d+)\s*MB/g)]
+      .map((m) => Number(m[1]));
+    const ramSum = ramParts.reduce((a, b) => a + b, 0);
+    assert.ok(ramParts.length > 0, `${f}: không tìm thấy phân bổ RAM trong .meter`);
+    assert.equal(ramSum, Number(ramClaim),
+      `${f}: tổng RAM trong .meter (${ramSum}) khác hero stats (${ramClaim})`);
+
+    // đối chiếu số dung lượng trên card minh họa .pv-metrics
+    const pvStart = h.indexOf('class="pv-metrics"');
+    assert.ok(pvStart !== -1, `${f}: không tìm thấy .pv-metrics trong s-perf`);
+    const pvMetrics = h.slice(pvStart, h.indexOf('</figure>', pvStart));
+    assert.equal(first(pvMetrics), claim, `${f}: .pv-metrics ghi dung lượng khác hero stats`);
+
+    // mock cửa sổ trong perf-visual (.pv-ttl): tiêu đề khớp <title>, badge khớp .meter
+    const win = h.match(/class="pv-ttl"[\s\S]*?<span>([^<]+)<\/span>\s*<b>([^<]+)<\/b>/);
+    assert.ok(win, `${f}: không tìm thấy mock cửa sổ (.pv-ttl) trong s-perf`);
+    const title = (h.match(/<title>([^<]+)<\/title>/) || [])[1];
+    assert.equal(win[1], title, `${f}: tên app trong .pv-ttl (${win[1]}) khác <title> (${title})`);
+    assert.ok(meterRows.includes(win[2]),
+      `${f}: badge công nghệ trong .pv-ttl (${win[2]}) không có trong .meter`);
   }
-  ok('EN/VI cùng 5 section, cùng id, KEYS khớp, dung lượng nhất quán');
+  ok('EN/VI cùng 5 section, cùng id, KEYS khớp, dung lượng và RAM nhất quán');
 }
 
 /* "§4: lớp trang trí nền không được dùng additive.
